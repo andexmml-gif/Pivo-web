@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08080c">
+
+<title>PIVO — The Next Social Era</title>
+<meta name="description" content="PIVO is a new social experience. Connect, discover and share. Launching 2026.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #08080c;
+  --white: #f5f4fa;
+  --muted: #858494;
+  --purple: #9b70ff;
+  --pink: #e68bff;
+  --line: rgba(255,255,255,.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x: hidden;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: .15;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: .22;
+}
+
+.glow.one {
+  width: 430px;
+  height: 430px;
+  background: #7736ff;
+  top: -160px;
+  left: 25%;
+}
+
+.glow.two {
+  width: 300px;
+  height: 300px;
+  background: #d34bff;
+  bottom: 5%;
+  right: -130px;
+  opacity: .12;
+}
+
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 55px 55px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+nav {
+  height: 85px;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.brand span {
+  color: #ae86ff;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-label {
+  font-size: 11px;
+  color: #aaa7b9;
+  letter-spacing: 2px;
+}
+
+.pill {
+  border: 1px solid rgba(166,123,255,.3);
+  background: rgba(155,112,255,.08);
+  padding: 9px 14px;
+  border-radius: 50px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #c9b0ff;
+}
+
+.hero {
+  max-width: 1200px;
+  margin: auto;
+  min-height: 690px;
+  padding: 90px 25px 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b9a0ff;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 30px;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a77aff;
+  box-shadow: 0 0 12px #a77aff;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .35; transform: scale(.7); }
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(90px, 19vw, 220px);
+  font-weight: 800;
+  letter-spacing: -.095em;
+  line-height: .88;
+  background: linear-gradient(180deg, #fff 10%, #d8c8ff 45%, #8e62f5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 45px rgba(132,75,255,.12));
+  animation: appear 1.2s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero h2 {
+  margin-top: 34px;
+  font-size: clamp(23px, 4vw, 40px);
+  font-weight: 500;
+  letter-spacing: -1.5px;
+}
+
+.hero h2 span {
+  color: #ad8aff;
+}
+
+.hero p {
+  max-width: 490px;
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 15px;
+  margin-top: 22px;
+}
+
+.cta-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 36px;
+}
+
+.cta {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 22px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s ease;
+}
+
+.cta.primary {
+  background: #f5f0ff;
+  color: #0a0810;
+}
+
+.cta.primary:hover {
+  background: #cbb4ff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 40px #8950ff33;
+}
+
+.cta.secondary {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.025);
+  color: #d4d0de;
+}
+
+.cta.secondary:hover {
+  border-color: #9a77ff;
+  background: #a477ff12;
+}
+
+.arrow {
+  font-size: 17px;
+}
+
+.hero-bottom {
+  margin-top: 80px;
+  width: 100%;
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255,255,255,.018);
+  backdrop-filter: blur(20px);
+}
+
+.info {
+  padding: 24px 12px;
+}
+
+.info + .info {
+  border-left: 1px solid var(--line);
+}
+
+.info small {
+  display: block;
+  color: #777486;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.info strong {
+  font-size: 13px;
+  font-weight: 500;
+  color: #d7d3e3;
+}
+
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 25px;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-head small {
+  color: #ad8aff;
+  letter-spacing: 3px;
+  font-size: 10px;
+}
+
+.section-head h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 6vw, 54px);
+  letter-spacing: -2px;
+  margin-top: 15px;
+}
+
+.section-head p {
+  color: var(--muted);
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  min-height: 210px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  transition: .35s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(167,128,255,.35);
+  background: linear-gradient(145deg,rgba(149,102,255,.09),rgba(255,255,255,.015));
+}
+
+.card-number {
+  font-size: 10px;
+  color: #9e80e7;
+  letter-spacing: 2px;
+}
+
+.card h3 {
+  margin-top: 25px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.card p {
+  margin-top: 12px;
+  color: #8b8799;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.card-icon {
+  position: absolute;
+  top: 22px;
+  right: 23px;
+  font-size: 19px;
+  opacity: .75;
+}
+
+.bottom-banner {
+  max-width: 1100px;
+  margin: 30px auto 90px;
+  padding: 50px 25px;
+  text-align: center;
+  border-radius: 24px;
+  border: 1px solid rgba(157,113,255,.18);
+  background:
+    radial-gradient(ellipse at center,rgba(130,76,255,.12),transparent 70%),
+    #0c0b12;
+}
+
+.bottom-banner h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(30px, 5vw, 50px);
+  letter-spacing: -2px;
+}
+
+.bottom-banner p {
+  color: #9994a8;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  max-width: 1200px;
+  margin: auto;
+  padding: 28px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #666274;
+  font-size: 11px;
+}
+
+.footer-brand {
+  color: #aaa0bf;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+@media(max-width: 750px) {
+  nav {
+    height: 72px;
+    padding: 0 20px;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 100px;
+    padding-bottom: 50px;
+  }
+
+  .hero h1 {
+    font-size: clamp(100px, 26vw, 170px);
+  }
+
+  .hero h2 {
+    font-size: 27px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .hero-bottom {
+    margin-top: 65px;
+  }
+
+  .info {
+    padding: 18px 8px;
+  }
+
+  .info strong {
+    font-size: 11px;
+  }
+
+  .info small {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .section {
+    padding: 60px 20px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 180px;
+  }
+
+  .bottom-banner {
+    margin: 20px;
+    padding: 45px 20px;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+  <div class="grid-bg"></div>
+</div>
+
+<nav>
+  <a class="brand" href="#">PI<span>V</span>O.</a>
+  <div class="nav-right">
+    <span class="nav-label">THE FUTURE OF CONNECTION</span>
+    <span class="pill">LAUNCHING · 2026</span>
+  </div>
+</nav>
+
+<section class="hero">
+
+  <div class="eyebrow">
+    <span class="live-dot"></span>
+    A NEW SOCIAL EXPERIENCE
+  </div>
+
+  <h1>PIVO</h1>
+
+  <h2>Your world. <span>Your people.</span></h2>
+
+  <p>
+    Not just another social platform.
+    A place for your people, your moments,
+    your stories and everything that connects us.
+    Something different is on its way.
+  </p>
+
+  <div class="cta-row">
+    <a href="#about" class="cta primary">
+      Discover PIVO <span class="arrow">↗</span>
+    </a>
+    <a href="#vision" class="cta secondary">
+      Our vision
+    </a>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="info">
+      <small>STATUS</small>
+      <strong>Building in progress</strong>
+    </div>
+    <div class="info">
+      <small>LAUNCH TARGET</small>
+      <strong>2026</strong>
+    </div>
+    <div class="info">
+      <small>BUILT FOR</small>
+      <strong>Everyone</strong>
+    </div>
+  </div>
+
+</section>
+
+<section class="section" id="about">
+
+  <div class="section-head">
+    <small>THE EXPERIENCE</small>
+    <h2>More than just social.</h2>
+    <p>A new space to be yourself and feel connected.</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-number">01 / CONNECT</span>
+      <span class="card-icon">✳</span>
+      <h3>Your people, closer.</h3>
+      <p>Stay connected with friends, find people and build meaningful connections.</p>
+    </div>
+
+    <div class="card">
+      <span class="card-number">02 / DISCOVER</span>
+      <span class="card-icon">⌘</span>
+      <h3>Explore something new.</h3>
+      <p>Discover ideas, people and moments beyond your everyday circle.</p>
+    </div>
+
+    <div class="card">
+      <span class="card-number">03 / SHARE</span>
+      <span class="card-icon">↗</span>
+      <h3>Make it yours.</h3>
+      <p>Share your world, express yourself and create memories together.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="bottom-banner" id="vision">
+  <h2>Something different.<br>Something <span style="color:#b28aff">social.</span></h2>
+  <p>We're creating a new way to connect. See you soon.</</section>
+
+<footer>
+  <div class="footer-brand">PIVO.</div>
+  <div>© 2026 PIVO. A new world is loading.</div>
+  <div>MADE FOR CONNECTION.</div>
+</footer>
+
+</body>
+</html>

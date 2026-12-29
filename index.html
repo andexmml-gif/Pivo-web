@@ -73,12 +73,49 @@
     .cinema-bg {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       pointer-events: none;
       background:
         radial-gradient(ellipse 80% 50% at 50% -10%, rgba(229, 9, 20, 0.24), transparent 65%),
         radial-gradient(ellipse 60% 40% at 85% 90%, rgba(229, 9, 20, 0.08), transparent 60%),
         linear-gradient(180deg, #0b0607 0%, #050505 42%, #050505 100%);
+    }
+
+    /* Cinematic Floating PIVO Logo Background */
+    .logo-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-pivo-logo {
+      width: min(72vw, 520px);
+      height: auto;
+      border-radius: 36px;
+      opacity: 0.16;
+      filter: blur(1px) saturate(1.25) drop-shadow(0 0 80px rgba(155, 77, 255, 0.55));
+      animation: pivoCinema 14s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    @keyframes pivoCinema {
+      0% {
+        transform: scale(0.95) rotate(-4deg) translateY(10px);
+        opacity: 0.12;
+      }
+      50% {
+        transform: scale(1.08) rotate(2deg) translateY(-12px);
+        opacity: 0.22;
+      }
+      100% {
+        transform: scale(1.16) rotate(-2deg) translateY(6px);
+        opacity: 0.14;
+      }
     }
 
     .wrap {
@@ -115,19 +152,12 @@
       color: var(--text);
     }
 
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      background: var(--red);
-      color: #fff;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1rem;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      letter-spacing: 0;
-      box-shadow: 0 0 18px var(--red-glow);
+    .brand-logo-img {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      object-fit: cover;
+      box-shadow: 0 0 14px rgba(155, 77, 255, 0.45);
     }
 
     .nav-links {
@@ -236,7 +266,8 @@
       grid-template-columns: repeat(4, 1fr);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
-      background: rgba(14, 14, 16, 0.9);
+      background: rgba(14, 14, 16, 0.85);
+      backdrop-filter: blur(10px);
       overflow: hidden;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
@@ -297,7 +328,7 @@
     }
 
     .btn-primary.locked {
-      background: #1b1b20;
+      background: rgba(27, 27, 32, 0.9);
       color: var(--muted);
       border-color: var(--border-strong);
       box-shadow: none;
@@ -322,7 +353,8 @@
       grid-template-columns: repeat(3, 1fr);
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: var(--surface);
+      background: rgba(14, 14, 16, 0.85);
+      backdrop-filter: blur(10px);
       overflow: hidden;
     }
 
@@ -386,7 +418,8 @@
 
     .card {
       position: relative;
-      background: linear-gradient(160deg, #121216 0%, #0b0b0d 100%);
+      background: linear-gradient(160deg, rgba(18, 18, 22, 0.9) 0%, rgba(11, 11, 13, 0.9) 100%);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 28px;
@@ -397,16 +430,6 @@
       cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       overflow: hidden;
-    }
-
-    .card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 14px;
-      border: 1px solid transparent;
-      pointer-events: none;
-      transition: border-color 0.2s ease;
     }
 
     .card:hover {
@@ -486,7 +509,7 @@
       color: #fff;
     }
 
-    /* Support Grid (4 items = 2x2 clean grid) */
+    /* Support Grid */
     .support-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -494,7 +517,8 @@
     }
 
     .support-card {
-      background: var(--surface);
+      background: rgba(14, 14, 16, 0.88);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 26px;
@@ -538,7 +562,7 @@
       padding: 18px 22px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: rgba(14, 14, 16, 0.88);
       font-size: 0.86rem;
       color: var(--muted);
     }
@@ -735,11 +759,14 @@
 </head>
 <body>
   <div class="cinema-bg"></div>
+  <div class="logo-stage">
+    <img src="./pivo-logo.png.png" alt="PIVO Logo" class="bg-pivo-logo" />
+  </div>
 
   <header>
     <div class="wrap nav">
       <a class="brand" href="#">
-        <span class="brand-mark">P</span>
+        <img src="./pivo-logo.png.png" alt="PIVO" class="brand-logo-img" />
         <span>PIVO</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">

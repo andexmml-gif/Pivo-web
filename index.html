@@ -104,18 +104,9 @@
     }
 
     @keyframes pivoCinema {
-      0% {
-        transform: scale(0.95) rotate(-4deg) translateY(10px);
-        opacity: 0.12;
-      }
-      50% {
-        transform: scale(1.08) rotate(2deg) translateY(-12px);
-        opacity: 0.22;
-      }
-      100% {
-        transform: scale(1.16) rotate(-2deg) translateY(6px);
-        opacity: 0.14;
-      }
+      0% { transform: scale(0.95) rotate(-4deg) translateY(10px); opacity: 0.12; }
+      50% { transform: scale(1.08) rotate(2deg) translateY(-12px); opacity: 0.22; }
+      100% { transform: scale(1.16) rotate(-2deg) translateY(6px); opacity: 0.14; }
     }
 
     .wrap {
@@ -246,9 +237,7 @@
       margin: 0 auto;
     }
 
-    .hero h1 span {
-      color: var(--red);
-    }
+    .hero h1 span { color: var(--red); }
 
     .hero p.lead {
       max-width: 620px;
@@ -322,17 +311,9 @@
       box-shadow: 0 10px 30px var(--red-glow);
     }
 
-    .btn-primary:hover:not(.locked) {
+    .btn-primary:hover {
       background: var(--red-dark);
       transform: translateY(-2px);
-    }
-
-    .btn-primary.locked {
-      background: rgba(27, 27, 32, 0.9);
-      color: var(--muted);
-      border-color: var(--border-strong);
-      box-shadow: none;
-      cursor: not-allowed;
     }
 
     .btn-secondary {
@@ -341,9 +322,7 @@
       border-color: var(--border-strong);
     }
 
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); }
 
     /* Meta strip */
     .meta-strip {
@@ -588,12 +567,12 @@
       color: #fff;
     }
 
-    /* Full-screen Cinematic Feature Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(0, 0, 0, 0.84);
+      background: rgba(0, 0, 0, 0.86);
       backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
@@ -622,6 +601,11 @@
       transform: translateY(20px) scale(0.98);
       transition: transform 0.25s ease;
       position: relative;
+    }
+
+    .modal-sheet.compact {
+      max-width: 420px;
+      text-align: center;
     }
 
     .modal-backdrop.open .modal-sheet {
@@ -657,16 +641,15 @@
 
     .modal-sheet h2 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
       font-weight: 700;
-      line-height: 1.12;
-      padding-right: 40px;
+      line-height: 1.15;
     }
 
     .modal-lead {
       margin-top: 12px;
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       line-height: 1.65;
     }
 
@@ -728,6 +711,43 @@
     }
 
     .modal-list li strong { color: #fff; }
+
+    /* Access Code Form */
+    .code-form {
+      margin-top: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .code-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #141418;
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.28em;
+      outline: none;
+    }
+
+    .code-input:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.2);
+    }
+
+    .code-status {
+      min-height: 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .code-status.error { color: #ff6b72; }
+    .code-status.info { color: #facc15; }
 
     /* Toast */
     .toast {
@@ -803,9 +823,9 @@
       </div>
 
       <div class="actions">
-        <a id="download-btn" class="btn btn-primary locked" href="#download" aria-disabled="true">
-          Dropping Jan 1, 2027
-        </a>
+        <button id="download-btn" type="button" class="btn btn-primary">
+          Enter Access Code
+        </button>
         <a href="#features" class="btn btn-secondary">Explore Features</a>
       </div>
 
@@ -953,17 +973,43 @@
       <div class="modal-kicker" id="modal-kicker"></div>
       <h2 id="modal-title"></h2>
       <p class="modal-lead" id="modal-lead"></p>
-
       <div class="modal-stats" id="modal-stats"></div>
-
       <div class="modal-section-title" id="modal-list-title">How it works</div>
       <ul class="modal-list" id="modal-list"></ul>
+    </div>
+  </div>
+
+  <!-- Access Code Modal -->
+  <div class="modal-backdrop" id="code-modal" role="dialog" aria-modal="true" aria-labelledby="code-modal-title">
+    <div class="modal-sheet compact">
+      <button class="modal-close" id="code-modal-close" aria-label="Close access modal">×</button>
+      <div class="modal-kicker">Early Access Vault</div>
+      <h2 id="code-modal-title">Enter Access Code</h2>
+      <p class="modal-lead">Enter your 6-digit early access code to check download availability.</p>
+
+      <form class="code-form" id="code-form">
+        <input
+          type="text"
+          inputmode="numeric"
+          maxlength="6"
+          class="code-input"
+          id="code-input"
+          placeholder="••••••"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Access</button>
+        <div class="code-status" id="code-status"></div>
+      </form>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
+    const ACCESS_CODE = "357753";
+    const APP_AVAILABLE = false; // Kal app upload karne ke baad isko true kar dena
+
     const FEATURE_DATA = {
       feed: {
         kicker: "01 / ALL-IN-ONE FEED",
@@ -1041,20 +1087,16 @@
     function openFeatureModal(key) {
       const data = FEATURE_DATA[key];
       if (!data) return;
-
       document.getElementById("modal-kicker").textContent = data.kicker;
       document.getElementById("modal-title").textContent = data.title;
       document.getElementById("modal-lead").textContent = data.lead;
       document.getElementById("modal-list-title").textContent = data.listTitle;
-
       document.getElementById("modal-stats").innerHTML = data.stats
         .map(s => `<div class="m-stat"><small>${s.label}</small><strong>${s.value}</strong></div>`)
         .join("");
-
       document.getElementById("modal-list").innerHTML = data.items
         .map(item => `<li>${item}</li>`)
         .join("");
-
       modal.classList.add("open");
       document.body.classList.add("modal-open");
     }
@@ -1067,24 +1109,72 @@
     document.querySelectorAll("[data-feature]").forEach(btn => {
       btn.addEventListener("click", () => openFeatureModal(btn.dataset.feature));
     });
-
     modalClose.addEventListener("click", closeFeatureModal);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeFeatureModal();
-    });
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeFeatureModal(); });
+
+    // Access Code Modal logic
+    const codeModal = document.getElementById("code-modal");
+    const codeModalClose = document.getElementById("code-modal-close");
+    const codeForm = document.getElementById("code-form");
+    const codeInput = document.getElementById("code-input");
+    const codeStatus = document.getElementById("code-status");
+    const downloadBtn = document.getElementById("download-btn");
+
+    function openCodeModal() {
+      codeStatus.textContent = "";
+      codeStatus.className = "code-status";
+      codeInput.value = "";
+      codeModal.classList.add("open");
+      document.body.classList.add("modal-open");
+      setTimeout(() => codeInput.focus(), 120);
+    }
+
+    function closeCodeModal() {
+      codeModal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    downloadBtn.addEventListener("click", openCodeModal);
+    codeModalClose.addEventListener("click", closeCodeModal);
+    codeModal.addEventListener("click", (e) => { if (e.target === codeModal) closeCodeModal(); });
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeFeatureModal();
+      if (e.key === "Escape") {
+        closeFeatureModal();
+        closeCodeModal();
+      }
     });
 
-    // Launch & APK logic
+    codeForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = codeInput.value.trim();
+
+      if (entered !== ACCESS_CODE) {
+        codeStatus.textContent = "Invalid access code. Please check and try again.";
+        codeStatus.className = "code-status error";
+        return;
+      }
+
+      if (!APP_AVAILABLE) {
+        codeStatus.textContent = "Not available yet. Please try again tomorrow.";
+        codeStatus.className = "code-status info";
+        showToast("Not available yet. Please try again tomorrow.");
+        return;
+      }
+
+      codeStatus.textContent = "Access granted! Starting download...";
+      codeStatus.className = "code-status";
+      localDownloads += 1;
+      localStorage.setItem(STORAGE_KEY, String(localDownloads));
+      dlCountEl.textContent = localDownloads.toLocaleString();
+      window.location.href = APK_DOWNLOAD_URL;
+    });
+
+    // Launch & version logic
     const APK_DOWNLOAD_URL = "https://github.com/andexmml-gif/pivo/releases/latest/download/app-debug.apk";
     const VERSION_JSON_URL = "./version.json";
     const LAUNCH_TIMESTAMP = new Date("2027-01-01T00:00:00+05:30").getTime();
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const isPreviewUnlocked = urlParams.get("preview") === "1";
-
-    const downloadBtn = document.getElementById("download-btn");
     const statusText = document.getElementById("status-text");
     const dropStatus = document.getElementById("drop-status");
     const dlCountEl = document.getElementById("dl-count");
@@ -1115,47 +1205,24 @@
     function syncLaunchState() {
       const now = Date.now();
       const diff = Math.max(0, LAUNCH_TIMESTAMP - now);
-      const unlocked = diff <= 0 || isPreviewUnlocked;
 
       document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
       document.getElementById("cd-hours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
       document.getElementById("cd-mins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
       document.getElementById("cd-secs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
 
-      if (unlocked) {
-        downloadBtn.classList.remove("locked");
-        downloadBtn.setAttribute("aria-disabled", "false");
-        downloadBtn.href = APK_DOWNLOAD_URL;
-        downloadBtn.setAttribute("download", "");
-        downloadBtn.textContent = isPreviewUnlocked && diff > 0
-          ? "Download PIVO APK (Preview)"
-          : "Download PIVO APK";
-        statusText.textContent = "Live Now";
-        dropStatus.textContent = "Publicly Live";
-        liveTicker.textContent = `Downloads tracked on this browser: ${localDownloads.toLocaleString()}`;
+      if (diff <= 0) {
+        statusText.textContent = "Launch Day";
+        dropStatus.textContent = APP_AVAILABLE ? "Publicly Live" : "Opening Soon";
+        liveTicker.textContent = APP_AVAILABLE
+          ? `Downloads tracked on this browser: ${localDownloads.toLocaleString()}`
+          : "Not available yet. Please try again tomorrow.";
       } else {
-        downloadBtn.classList.add("locked");
-        downloadBtn.setAttribute("aria-disabled", "true");
-        downloadBtn.removeAttribute("href");
-        downloadBtn.textContent = "Dropping Jan 1, 2027";
         statusText.textContent = "Jan 1, 2027";
         dropStatus.textContent = "Vault Sealed";
         liveTicker.textContent = "Official drop unlocks Jan 1, 2027 at 00:00 IST.";
       }
     }
-
-    downloadBtn.addEventListener("click", (e) => {
-      if (downloadBtn.classList.contains("locked")) {
-        e.preventDefault();
-        showToast("PIVO APK unlocks automatically on Jan 1, 2027 (00:00 IST).");
-        return;
-      }
-      localDownloads += 1;
-      localStorage.setItem(STORAGE_KEY, String(localDownloads));
-      dlCountEl.textContent = localDownloads.toLocaleString();
-      liveTicker.textContent = `Downloads tracked on this browser: ${localDownloads.toLocaleString()}`;
-      showToast("Starting PIVO APK download...");
-    });
 
     syncLaunchState();
     setInterval(syncLaunchState, 1000);

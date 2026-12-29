@@ -1,783 +1,772 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08080c">
-
-<title>PIVO — Launching Jan 1, 2027</title>
-<meta name="description" content="PIVO is a next-gen social experience. Launching January 1, 2027.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --bg: #07070c;
-  --surface: rgba(18, 16, 30, 0.72);
-  --white: #f6f5fc;
-  --muted: #9895ad;
-  --purple: #9b70ff;
-  --violet: #6c3bff;
-  --pink: #e68bff;
-  --cyan: #45f3ff;
-  --line: rgba(255,255,255,.11);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: 'Space Grotesk', sans-serif;
-  overflow-x: hidden;
-  min-height: 100vh;
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: .14;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.background {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-  background: radial-gradient(circle at 50% 10%, #1a1036 0%, #07070c 62%);
-}
-
-#fx-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.aurora {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(130px);
-  mix-blend-mode: screen;
-  animation: drift 14s ease-in-out infinite alternate;
-}
-
-.aurora.one {
-  width: 620px;
-  height: 620px;
-  background: radial-gradient(circle, rgba(124,58,255,.55), transparent 70%);
-  top: -220px;
-  left: 12%;
-}
-
-.aurora.two {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(230,139,255,.32), transparent 70%);
-  bottom: -140px;
-  right: -110px;
-  animation-delay: -5s;
-}
-
-.aurora.three {
-  width: 360px;
-  height: 360px;
-  background: radial-gradient(circle, rgba(69,243,255,.18), transparent 70%);
-  top: 42%;
-  left: -120px;
-  animation-delay: -9s;
-}
-
-@keyframes drift {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(45px, -35px) scale(1.14); }
-}
-
-.grid-bg {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 35%, transparent 95%);
-}
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  backdrop-filter: blur(18px);
-  background: rgba(7, 7, 12, 0.65);
-  border-bottom: 1px solid var(--line);
-}
-
-.nav-inner {
-  height: 80px;
-  max-width: 1200px;
-  margin: auto;
-  padding: 0 26px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.brand {
-  font-family: 'Syne', sans-serif;
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: 5px;
-}
-
-.brand span {
-  background: linear-gradient(135deg, #c2a5ff, #e68bff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.nav-label {
-  font-size: 11px;
-  color: #b7b3ca;
-  letter-spacing: 2px;
-}
-
-.pill {
-  border: 1px solid rgba(166,123,255,.4);
-  background: linear-gradient(90deg, rgba(155,112,255,.16), rgba(230,139,255,.1));
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  color: #e4d6ff;
-  box-shadow: 0 0 24px rgba(155,112,255,.18);
-}
-
-.hero {
-  max-width: 1200px;
-  margin: auto;
-  padding: 86px 24px 64px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(185,160,255,.28);
-  background: rgba(155,112,255,.08);
-  color: #d6c6ff;
-  font-size: 11px;
-  letter-spacing: 2.8px;
-  margin-bottom: 26px;
-}
-
-.live-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #45f3ff;
-  box-shadow: 0 0 14px #45f3ff;
-  animation: pulse 1.8s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: .35; transform: scale(.7); }
-}
-
-.hero h1 {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(92px, 20vw, 224px);
-  font-weight: 800;
-  letter-spacing: -.09em;
-  line-height: .86;
-  background: linear-gradient(180deg, #ffffff 8%, #dfd2ff 45%, #8b5cf6 95%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 12px 55px rgba(124, 58, 255, .32));
-}
-
-.hero h2 {
-  margin-top: 28px;
-  font-size: clamp(24px, 4vw, 42px);
-  font-weight: 600;
-  letter-spacing: -1.2px;
-}
-
-.hero h2 span {
-  background: linear-gradient(90deg, #b894ff, #f29eff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero p {
-  max-width: 540px;
-  color: var(--muted);
-  line-height: 1.85;
-  font-size: 15px;
-  margin-top: 18px;
-}
-
-.countdown {
-  margin-top: 32px;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(76px, 1fr));
-  gap: 12px;
-  width: 100%;
-  max-width: 480px;
-}
-
-.time-box {
-  padding: 16px 10px;
-  border-radius: 16px;
-  border: 1px solid var(--line);
-  background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
-  backdrop-filter: blur(16px);
-}
-
-.time-box strong {
-  display: block;
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(24px, 4vw, 34px);
-  color: #fff;
-}
-
-.time-box small {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #b2a7d6;
-}
-
-.cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 34px;
-}
-
-.cta {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 15px 24px;
-  border-radius: 13px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  border: none;
-  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, opacity .25s ease;
-}
-
-.cta.primary {
-  background: linear-gradient(135deg, #ffffff, #d7c4ff);
-  color: #090712;
-  box-shadow: 0 12px 38px rgba(155, 112, 255, .28);
-}
-
-.cta.primary:hover:not(.locked) {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 46px rgba(155, 112, 255, .45);
-}
-
-.cta.secondary {
-  border: 1px solid var(--line);
-  background: rgba(255,255,255,.04);
-  color: #e4e0f2;
-}
-
-.cta.secondary:hover {
-  border-color: rgba(174, 134, 255, .55);
-  background: rgba(155,112,255,.12);
-}
-
-.cta.locked {
-  opacity: .68;
-  cursor: not-allowed;
-  background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(155,112,255,.12));
-  color: #d6d0e8;
-  border: 1px solid rgba(155,112,255,.35);
-}
-
-.hero-bottom {
-  margin-top: 64px;
-  width: 100%;
-  max-width: 860px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--surface);
-  backdrop-filter: blur(22px);
-  box-shadow: 0 24px 80px rgba(0,0,0,.45);
-}
-
-.info {
-  padding: 24px 14px;
-}
-
-.info + .info {
-  border-left: 1px solid var(--line);
-}
-
-.info small {
-  display: block;
-  color: #8f8ba5;
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-bottom: 8px;
-}
-
-.info strong {
-  font-size: 16px;
-  font-weight: 600;
-  color: #f4f1ff;
-}
-
-.section {
-  max-width: 1120px;
-  margin: auto;
-  padding: 76px 24px;
-}
-
-.section-head {
-  text-align: center;
-  margin-bottom: 44px;
-}
-
-.section-head small {
-  color: #be9eff;
-  letter-spacing: 3px;
-  font-size: 11px;
-}
-
-.section-head h2 {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(32px, 6vw, 56px);
-  letter-spacing: -2px;
-  margin-top: 12px;
-}
-
-.section-head p {
-  color: var(--muted);
-  margin-top: 10px;
-  font-size: 14px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.card {
-  position: relative;
-  overflow: hidden;
-  padding: 30px;
-  min-height: 220px;
-  border-radius: 22px;
-  border: 1px solid var(--line);
-  background: linear-gradient(155deg, rgba(255,255,255,.06), rgba(255,255,255,.012));
-  transform-style: preserve-3d;
-  transition: transform .2s ease, border-color .3s ease;
-}
-
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(155,112,255,.22), transparent 60%);
-  opacity: 0;
-  transition: opacity .3s ease;
-  pointer-events: none;
-}
-
-.card:hover::before {
-  opacity: 1;
-}
-
-.card:hover {
-  border-color: rgba(183, 146, 255, .48);
-}
-
-.card-number {
-  font-size: 10px;
-  color: #b799ff;
-  letter-spacing: 2.2px;
-}
-
-.card h3 {
-  margin-top: 24px;
-  font-size: 21px;
-  font-weight: 600;
-}
-
-.card p {
-  margin-top: 12px;
-  color: #9e99b3;
-  font-size: 13.5px;
-  line-height: 1.8;
-}
-
-.card-icon {
-  position: absolute;
-  top: 24px;
-  right: 24px;
-  font-size: 20px;
-  color: #e68bff;
-}
-
-.bottom-banner {
-  max-width: 1120px;
-  margin: 20px auto 86px;
-  padding: 58px 26px;
-  text-align: center;
-  border-radius: 28px;
-  border: 1px solid rgba(167,128,255,.28);
-  background:
-    radial-gradient(ellipse at center, rgba(130,76,255,.22), transparent 70%),
-    #0c0b14;
-}
-
-.bottom-banner h2 {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(32px, 5vw, 54px);
-  letter-spacing: -2px;
-}
-
-.bottom-banner p {
-  color: #a9a4bc;
-  margin-top: 14px;
-  font-size: 14.5px;
-}
-
-.toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translate(-50%, 140%);
-  z-index: 90;
-  padding: 13px 20px;
-  border-radius: 14px;
-  border: 1px solid rgba(166,123,255,.45);
-  background: rgba(15, 13, 28, .94);
-  backdrop-filter: blur(14px);
-  color: #f4efff;
-  font-size: 13px;
-  transition: transform .35s cubic-bezier(.22,1,.36,1);
-}
-
-.toast.show {
-  transform: translate(-50%, 0);
-}
-
-footer {
-  border-top: 1px solid var(--line);
-  max-width: 1200px;
-  margin: auto;
-  padding: 28px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: #77738a;
-  font-size: 11px;
-}
-
-.footer-brand {
-  color: #c5b6e8;
-  font-weight: 700;
-  letter-spacing: 3px;
-}
-
-@media (max-width: 820px) {
-  .cards { grid-template-columns: 1fr; }
-  .hero-bottom { grid-template-columns: 1fr; }
-  .info + .info { border-left: none; border-top: 1px solid var(--line); }
-  .nav-label { display: none; }
-  footer { flex-direction: column; gap: 12px; text-align: center; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+
+  <title>PIVO — India's All-in-One Social Platform | Jan 1, 2027</title>
+  <meta name="description" content="PIVO is an independent Indian social media platform by @pivo.developers. Reels, Snaps, Live Streaming, Squads, PIVO Coins with instant UPI cash, and fair moderation. Launching January 1, 2027." />
+  <meta name="keywords" content="PIVO, PIVO app, Indian social media platform, pivo.developers, PIVO Coins, UPI creator rewards, social media startup India" />
+
+  <meta property="og:title" content="PIVO — India's All-in-One Social Platform" />
+  <meta property="og:description" content="Reels, Snaps, Live Streaming, Squads & Instant UPI Cash Rewards. Official Launch: January 1, 2027." />
+  <meta property="og:url" content="https://pivoapp.pages.dev/" />
+  <meta property="og:type" content="website" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PIVO",
+    "operatingSystem": "Android",
+    "applicationCategory": "SocialNetworkingApplication",
+    "url": "https://pivoapp.pages.dev/",
+    "author": {
+      "@type": "Organization",
+      "name": "PIVO",
+      "email": "pivo.apps.support@gmail.com",
+      "telephone": "+917464963392",
+      "sameAs": ["https://instagram.com/pivo.developers"]
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-hover: #17171c;
+      --border: #242429;
+      --border-strong: #34343c;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --dim: #71717a;
+      --accent: #ffffff;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.1);
+      --green-border: rgba(34, 197, 94, 0.28);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Subtle technical grid */
+    .grid-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, #000 40%, transparent 100%);
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--text);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .tag strong { color: var(--text); font-weight: 600; }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .hero h1 span {
+      color: var(--dim);
+    }
+
+    .hero p.lead {
+      max-width: 590px;
+      margin: 22px auto 0;
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Countdown */
+    .countdown {
+      margin: 34px auto 0;
+      max-width: 440px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .cd-cell {
+      padding: 16px 8px;
+    }
+
+    .cd-cell + .cd-cell {
+      border-left: 1px solid var(--border);
+    }
+
+    .cd-cell strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.5rem, 3.8vw, 2.05rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-cell small {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--dim);
+      text-transform: uppercase;
+    }
+
+    /* Buttons */
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover:not(.locked) {
+      background: #e4e4e7;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary.locked {
+      background: #1c1c21;
+      color: var(--muted);
+      border-color: var(--border-strong);
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: #52525b;
+    }
+
+    /* Meta strip */
+    .meta-strip {
+      margin: 48px auto 0;
+      max-width: 760px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .meta-item {
+      padding: 18px 14px;
+    }
+
+    .meta-item + .meta-item {
+      border-left: 1px solid var(--border);
+    }
+
+    .meta-item small {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .meta-item strong {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Section Headers */
+    section.block {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-head {
+      max-width: 600px;
+      margin-bottom: 40px;
+    }
+
+    .sec-kicker {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 10px;
+    }
+
+    .sec-head h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .sec-head p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    /* Bento Features Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .card.span-2 {
+      grid-column: span 2;
+    }
+
+    .card-index {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--dim);
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .card-badge {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+      width: fit-content;
+    }
+
+    /* Support / Contact Grid */
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .support-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .support-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .support-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .support-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .support-action {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    /* Notice strip */
+    .notice {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .notice strong { color: var(--text); }
+
+    /* Footer */
+    footer {
+      padding: 36px 0;
+      font-size: 0.82rem;
+      color: var(--dim);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 140%);
+      z-index: 90;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #141418;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.show { transform: translate(-50%, 0); }
+
+    @media (max-width: 860px) {
+      .bento, .support-grid { grid-template-columns: 1fr; }
+      .card.span-2 { grid-column: span 1; }
+      .nav-links { display: none; }
+      .meta-strip { grid-template-columns: 1fr; }
+      .meta-item + .meta-item { border-left: none; border-top: 1px solid var(--border); }
+      .hero { padding: 56px 0 48px; }
+    }
+  </style>
 </head>
 <body>
+  <div class="grid-backdrop"></div>
 
-<div class="background">
-  <div class="aurora one"></div>
-  <div class="aurora two"></div>
-  <div class="aurora three"></div>
-  <div class="grid-bg"></div>
-</div>
-<canvas id="fx-canvas"></canvas>
-
-<nav>
-  <div class="nav-inner">
-    <a class="brand" href="#">PI<span>V</span>O.</a>
-    <div class="nav-right">
-      <span class="nav-label">NEXT-GEN SOCIAL</span>
-      <span class="pill" id="status-pill">LOCKED · JAN 1, 2027</span>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">P</span>
+        <span>PIVO</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Platform</a>
+        <a href="#monetization">UPI Rewards</a>
+        <a href="#support">Official Support</a>
+      </nav>
+      <div class="status-pill" id="status-pill">
+        <span class="dot"></span>
+        <span id="status-text">Jan 1, 2027</span>
+      </div>
     </div>
-  </div>
-</nav>
+  </header>
 
-<section class="hero">
-  <div class="eyebrow">
-    <span class="live-dot"></span>
-    <span id="launch-badge">GLOBAL DROP · JANUARY 1, 2027</span>
-  </div>
+  <main class="wrap">
+    <section class="hero">
+      <div class="tag">
+        <span>Made in India</span> • <strong>@pivo.developers</strong>
+      </div>
 
-  <h1>PIVO</h1>
+      <h1>Social media,<br /><span>built for real creators.</span></h1>
 
-  <h2>Your world. <span>Your people.</span></h2>
+      <p class="lead">
+        Reels, Snaps, Live Streaming, Chats, and Squads inside one fast Android app.
+        Earn PIVO Coins with instant UPI cash rewards—no arbitrary bans, no clutter.
+      </p>
 
-  <p>
-    Vertical reels, live drops, real-time chats, and creator rewards—engineered for speed.
-    Public access unlocks automatically on January 1, 2027.
-  </p>
+      <div class="countdown" aria-label="Launch countdown">
+        <div class="cd-cell"><strong id="cd-days">00</strong><small>Days</small></div>
+        <div class="cd-cell"><strong id="cd-hours">00</strong><small>Hours</small></div>
+        <div class="cd-cell"><strong id="cd-mins">00</strong><small>Mins</small></div>
+        <div class="cd-cell"><strong id="cd-secs">00</strong><small>Secs</small></div>
+      </div>
 
-  <div class="countdown" aria-label="Launch countdown">
-    <div class="time-box"><strong id="cd-days">00</strong><small>DAYS</small></div>
-    <div class="time-box"><strong id="cd-hours">00</strong><small>HOURS</small></div>
-    <div class="time-box"><strong id="cd-mins">00</strong><small>MINS</small></div>
-    <div class="time-box"><strong id="cd-secs">00</strong><small>SECS</small></div>
-  </div>
+      <div class="actions">
+        <a id="download-btn" class="btn btn-primary locked" href="#download" aria-disabled="true">
+          Dropping Jan 1, 2027
+        </a>
+        <a href="#support" class="btn btn-secondary">Official Support</a>
+      </div>
 
-  <div class="cta-row">
-    <a id="download-btn" class="cta primary locked" href="#download" aria-disabled="true">
-      Dropping Jan 1, 2027
-    </a>
-    <a href="#about" class="cta secondary">Explore Features</a>
-  </div>
+      <div class="meta-strip">
+        <div class="meta-item">
+          <small>Release Status</small>
+          <strong id="drop-status">Vault Sealed</strong>
+        </div>
+        <div class="meta-item">
+          <small>Build Version</small>
+          <strong id="build-version">v1.0.0 · Direct APK</strong>
+        </div>
+        <div class="meta-item">
+          <small>Downloads (This Device)</small>
+          <strong id="dl-count">0</strong>
+        </div>
+      </div>
+    </section>
 
-  <div class="hero-bottom">
-    <div class="info">
-      <small>DROP STATUS</small>
-      <strong id="drop-status">Vault Sealed</strong>
+    <section class="block" id="features">
+      <div class="sec-head">
+        <div class="sec-kicker">The Platform</div>
+        <h2>Everything you switch apps for—in one place.</h2>
+        <p>Engineered for everyday Android phones with low-latency performance and clean navigation.</p>
+      </div>
+
+      <div class="bento">
+        <div class="card span-2">
+          <div>
+            <div class="card-index">01 / ALL-IN-ONE FEED</div>
+            <h3>Reels, Snaps, Stories & Live Streams</h3>
+            <p>Post short vertical videos, share disappearing Snaps, go live with your audience, and build tight communities inside Squads without jumping across four different apps.</p>
+          </div>
+          <span class="card-badge">Zero bloat architecture</span>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-index">02 / MESSAGING</div>
+            <h3>Fast Chats & Calls</h3>
+            <p>Direct messaging and media sharing built for instant delivery even on average mobile networks.</p>
+          </div>
+        </div>
+
+        <div class="card" id="monetization">
+          <div>
+            <div class="card-index">03 / CREATOR ECONOMY</div>
+            <h3>PIVO Coins & UPI Cash</h3>
+            <p>Earn PIVO Coins from your content and live streams, and cash out directly through instant UPI rewards.</p>
+          </div>
+          <span class="card-badge">Instant UPI payout model</span>
+        </div>
+
+        <div class="card span-2">
+          <div>
+            <div class="card-index">04 / TRUST & POLICY</div>
+            <h3>Fair Moderation. No Arbitrary Bans.</h3>
+            <p>Creators deserve clear rules. PIVO commits to transparent moderation so your account and audience aren't wiped out overnight by random automated errors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="support">
+      <div class="sec-head">
+        <div class="sec-kicker">Official Channels</div>
+        <h2>Reach the PIVO team directly.</h2>
+        <p>Only trust the verified contact details listed below for beta access, bug reports, or creator queries.</p>
+      </div>
+
+      <div class="support-grid">
+        <a class="support-card" href="https://wa.me/917464963392" target="_blank" rel="noopener">
+          <span class="support-label">WhatsApp Support</span>
+          <span class="support-value">+91 74649 63392</span>
+          <span class="support-action">Message on WhatsApp →</span>
+        </a>
+
+        <a class="support-card" href="mailto:pivo.apps.support@gmail.com">
+          <span class="support-label">Email Support</span>
+          <span class="support-value">pivo.apps.support@gmail.com</span>
+          <span class="support-action">Send an Email →</span>
+        </a>
+
+        <a class="support-card" href="https://instagram.com/pivo.developers" target="_blank" rel="noopener">
+          <span class="support-label">Official Instagram</span>
+          <span class="support-value">@pivo.developers</span>
+          <span class="support-action">Follow Updates →</span>
+        </a>
+      </div>
+
+      <div class="notice">
+        <strong>Official Website Notice:</strong> Always download the PIVO APK exclusively from <strong>pivoapp.pages.dev</strong>. We are an independent Indian social media platform and are not affiliated with Plivo, Pivo Inc., or Piveo.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">PIVO.</div>
+      <div id="live-ticker">Official drop unlocks Jan 1, 2027 at 00:00 IST.</div>
+      <div>© 2026–2027 PIVO</div>
     </div>
-    <div class="info">
-      <small>DOWNLOADS LOGGED</small>
-      <strong id="dl-count">0</strong>
-    </div>
-    <div class="info">
-      <small>BUILD CHANNEL</small>
-      <strong id="build-version">v1.0.0 · Direct APK</strong>
-    </div>
-  </div>
-</section>
+  </footer>
 
-<section class="section" id="about">
-  <div class="section-head">
-    <small>THE EXPERIENCE</small>
-    <h2>Built to outperform.</h2>
-    <p>Zero bloat. Instant transitions. Designed for creators and communities.</p>
-  </div>
+  <div class="toast" id="toast"></div>
 
-  <div class="cards">
-    <div class="card">
-      <span class="card-number">01 / CONNECT</span>
-      <span class="card-icon">*</span>
-      <h3>Your people, closer.</h3>
-      <p>Low-latency chats, instant media sharing, and rooms that stay alive.</p>
-    </div>
-    <div class="card">
-      <span class="card-number">02 / DISCOVER</span>
-      <span class="card-icon">#</span>
-      <h3>Reels that move.</h3>
-      <p>Smooth vertical playback with custom filters and creator-first discovery.</p>
-    </div>
-    <div class="card">
-      <span class="card-number">03 / REWARDS</span>
-      <span class="card-icon">^</span>
-      <h3>Make it yours.</h3>
-      <p>Daily streaks, coins, and direct self-hosted updates straight from PIVO.</p>
-    </div>
-  </div>
-</section>
+  <script>
+    const APK_DOWNLOAD_URL = "https://github.com/andexmml-gif/pivo/releases/latest/download/app-debug.apk";
+    const VERSION_JSON_URL = "./version.json";
+    const LAUNCH_TIMESTAMP = new Date("2027-01-01T00:00:00+05:30").getTime();
 
-<section class="bottom-banner" id="vision">
-  <h2>One drop.<br><span style="color:#c49eff">A new social era.</span></h2>
-  <p>Public APK unlocks on January 1, 2027 at 00:00 IST.</p>
-</section>
+    const urlParams = new URLSearchParams(window.location.search);
+    const isPreviewUnlocked = urlParams.get("preview") === "1";
 
-<footer>
-  <div class="footer-brand">PIVO.</div>
-  <div id="live-ticker">Waiting for Jan 1, 2027 launch...</div>
-  <div>© 2027 PIVO</div>
-</footer>
+    const downloadBtn = document.getElementById("download-btn");
+    const statusText = document.getElementById("status-text");
+    const dropStatus = document.getElementById("drop-status");
+    const dlCountEl = document.getElementById("dl-count");
+    const buildVersionEl = document.getElementById("build-version");
+    const liveTicker = document.getElementById("live-ticker");
+    const toast = document.getElementById("toast");
 
-<div class="toast" id="toast"></div>
+    const STORAGE_KEY = "pivo_local_downloads_v1";
+    let localDownloads = Number(localStorage.getItem(STORAGE_KEY) || "0");
+    dlCountEl.textContent = localDownloads.toLocaleString();
 
-<script>
-const APK_DOWNLOAD_URL = "https://github.com/andexmml-gif/pivo/releases/latest/download/app-debug.apk";
-const VERSION_JSON_URL = "./version.json";
-const LAUNCH_TIMESTAMP = new Date("2027-01-01T00:00:00+05:30").getTime();
-
-const urlParams = new URLSearchParams(window.location.search);
-const isPreviewUnlocked = urlParams.get("preview") === "1";
-
-const downloadBtn = document.getElementById("download-btn");
-const statusPill = document.getElementById("status-pill");
-const dropStatus = document.getElementById("drop-status");
-const dlCountEl = document.getElementById("dl-count");
-const buildVersionEl = document.getElementById("build-version");
-const liveTicker = document.getElementById("live-ticker");
-const toast = document.getElementById("toast");
-
-const STORAGE_KEY = "pivo_local_downloads_v1";
-let localDownloads = Number(localStorage.getItem(STORAGE_KEY) || "0");
-dlCountEl.textContent = localDownloads.toLocaleString();
-
-function showToast(msg) {
-  toast.textContent = msg;
-  toast.classList.add("show");
-  clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => toast.classList.remove("show"), 3200);
-}
-
-fetch(VERSION_JSON_URL, { cache: "no-store" })
-  .then(r => r.ok ? r.json() : null)
-  .then(data => {
-    if (data && data.versionName) {
-      buildVersionEl.textContent = `v${data.versionName} · Direct APK`;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 3200);
     }
-  })
-  .catch(() => {});
 
-function syncLaunchState() {
-  const now = Date.now();
-  const diff = Math.max(0, LAUNCH_TIMESTAMP - now);
-  const unlocked = diff <= 0 || isPreviewUnlocked;
+    fetch(VERSION_JSON_URL, { cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data && data.versionName) {
+          buildVersionEl.textContent = `v${data.versionName} · Direct APK`;
+        }
+      })
+      .catch(() => {});
 
-  const days = Math.floor(diff / 86400000);
-  const hours = Math.floor((diff % 86400000) / 3600000);
-  const mins = Math.floor((diff % 3600000) / 60000);
-  const secs = Math.floor((diff % 60000) / 1000);
+    function syncLaunchState() {
+      const now = Date.now();
+      const diff = Math.max(0, LAUNCH_TIMESTAMP - now);
+      const unlocked = diff <= 0 || isPreviewUnlocked;
 
-  document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
-  document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
-  document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
-  document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+      document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
 
-  if (unlocked) {
-    downloadBtn.classList.remove("locked");
-    downloadBtn.setAttribute("aria-disabled", "false");
-    downloadBtn.href = APK_DOWNLOAD_URL;
-    downloadBtn.setAttribute("download", "");
-    downloadBtn.textContent = isPreviewUnlocked && diff > 0
-      ? "Download PIVO APK (Preview)"
-      : "Download PIVO APK";
-    statusPill.textContent = "LIVE · JAN 1, 2027";
-    dropStatus.textContent = "Publicly Live";
-    liveTicker.textContent = `Downloads tracked on this browser: ${localDownloads.toLocaleString()}`;
-  } else {
-    downloadBtn.classList.add("locked");
-    downloadBtn.setAttribute("aria-disabled", "true");
-    downloadBtn.removeAttribute("href");
-    downloadBtn.textContent = "Dropping Jan 1, 2027";
-    statusPill.textContent = "LOCKED · JAN 1, 2027";
-    dropStatus.textContent = "Vault Sealed";
-    liveTicker.textContent = "Downloads unlock automatically on Jan 1, 2027.";
-  }
-}
+      if (unlocked) {
+        downloadBtn.classList.remove("locked");
+        downloadBtn.setAttribute("aria-disabled", "false");
+        downloadBtn.href = APK_DOWNLOAD_URL;
+        downloadBtn.setAttribute("download", "");
+        downloadBtn.textContent = isPreviewUnlocked && diff > 0
+          ? "Download PIVO APK (Preview)"
+          : "Download PIVO APK";
+        statusText.textContent = "Live Now";
+        dropStatus.textContent = "Publicly Live";
+        liveTicker.textContent = `Downloads tracked on this browser: ${localDownloads.toLocaleString()}`;
+      } else {
+        downloadBtn.classList.add("locked");
+        downloadBtn.setAttribute("aria-disabled", "true");
+        downloadBtn.removeAttribute("href");
+        downloadBtn.textContent = "Dropping Jan 1, 2027";
+        statusText.textContent = "Jan 1, 2027";
+        dropStatus.textContent = "Vault Sealed";
+        liveTicker.textContent = "Official drop unlocks Jan 1, 2027 at 00:00 IST.";
+      }
+    }
 
-downloadBtn.addEventListener("click", (e) => {
-  if (downloadBtn.classList.contains("locked")) {
-    e.preventDefault();
-    showToast("Launch lock active: PIVO APK unlocks Jan 1, 2027.");
-    return;
-  }
-  localDownloads += 1;
-  localStorage.setItem(STORAGE_KEY, String(localDownloads));
-  dlCountEl.textContent = localDownloads.toLocaleString();
-  liveTicker.textContent = `Downloads tracked on this browser: ${localDownloads.toLocaleString()}`;
-  showToast("Starting PIVO APK download...");
-});
+    downloadBtn.addEventListener("click", (e) => {
+      if (downloadBtn.classList.contains("locked")) {
+        e.preventDefault();
+        showToast("PIVO APK unlocks automatically on Jan 1, 2027 (00:00 IST).");
+        return;
+      }
+      localDownloads += 1;
+      localStorage.setItem(STORAGE_KEY, String(localDownloads));
+      dlCountEl.textContent = localDownloads.toLocaleString();
+      liveTicker.textContent = `Downloads tracked on this browser: ${localDownloads.toLocaleString()}`;
+      showToast("Starting PIVO APK download...");
+    });
 
-syncLaunchState();
-setInterval(syncLaunchState, 1000);
-
-document.querySelectorAll(".card").forEach(card => {
-  card.addEventListener("pointermove", (e) => {
-    const r = card.getBoundingClientRect();
-    const x = e.clientX - r.left;
-    const y = e.clientY - r.top;
-    const rx = ((y / r.height) - 0.5) * -10;
-    const ry = ((x / r.width) - 0.5) * 10;
-    card.style.setProperty("--mx", `${x}px`);
-    card.style.setProperty("--my", `${y}px`);
-    card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-  });
-  card.addEventListener("pointerleave", () => {
-    card.style.transform = "";
-  });
-});
-
-const canvas = document.getElementById("fx-canvas");
-const ctx = canvas.getContext("2d");
-let particles = [];
-
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-resizeCanvas();
-window.addEventListener("resize", resizeCanvas);
-
-particles = Array.from({ length: 42 }, () => ({
-  x: Math.random() * canvas.width,
-  y: Math.random() * canvas.height,
-  vx: (Math.random() - 0.5) * 0.35,
-  vy: (Math.random() - 0.5) * 0.35,
-  r: Math.random() * 1.8 + 0.6
-}));
-
-function drawParticles() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "rgba(216, 198, 255, 0.55)";
-  for (const p of particles) {
-    p.x = (p.x + p.vx + canvas.width) % canvas.width;
-    p.y = (p.y + p.vy + canvas.height) % canvas.height;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  requestAnimationFrame(drawParticles);
-}
-drawParticles();
-</script>
+    syncLaunchState();
+    setInterval(syncLaunchState, 1000);
+  </script>
 </body>
 </html>

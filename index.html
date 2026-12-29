@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#09090b" />
+  <meta name="theme-color" content="#050505" />
 
-  <title>PIVO — India's All-in-One Social Platform | Jan 1, 2027</title>
-  <meta name="description" content="PIVO is an independent Indian social media platform by @pivo.developers. Reels, Snaps, Live Streaming, Squads, PIVO Coins with instant UPI cash, and fair moderation. Launching January 1, 2027." />
-  <meta name="keywords" content="PIVO, PIVO app, Indian social media platform, pivo.developers, PIVO Coins, UPI creator rewards, social media startup India" />
+  <title>PIVO — India's Next-Gen Social Platform | Jan 1, 2027</title>
+  <meta name="description" content="PIVO is an independent Indian social media platform by @pivo.app & @pivo.developers. Reels, Snaps, Live Streaming, Squads, PIVO Coins with instant UPI cash, and fair moderation." />
+  <meta name="keywords" content="PIVO, pivo.app, pivo.developers, Indian social media platform, PIVO Coins, UPI creator rewards, social media startup India" />
 
-  <meta property="og:title" content="PIVO — India's All-in-One Social Platform" />
+  <meta property="og:title" content="PIVO — Built in India, For Real Creators" />
   <meta property="og:description" content="Reels, Snaps, Live Streaming, Squads & Instant UPI Cash Rewards. Official Launch: January 1, 2027." />
   <meta property="og:url" content="https://pivoapp.pages.dev/" />
   <meta property="og:type" content="website" />
@@ -27,29 +27,32 @@
       "name": "PIVO",
       "email": "pivo.apps.support@gmail.com",
       "telephone": "+917464963392",
-      "sameAs": ["https://instagram.com/pivo.developers"]
+      "sameAs": [
+        "https://instagram.com/pivo.app",
+        "https://instagram.com/pivo.developers"
+      ]
     }
   }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #111114;
-      --surface-hover: #17171c;
-      --border: #242429;
-      --border-strong: #34343c;
-      --text: #fafafa;
-      --muted: #a1a1aa;
+      --bg: #050505;
+      --surface: #0e0e10;
+      --surface-elevated: #16161a;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text: #ffffff;
+      --muted: #a8a8b3;
       --dim: #71717a;
-      --accent: #ffffff;
+      --red: #e50914;
+      --red-dark: #b20710;
+      --red-glow: rgba(229, 9, 20, 0.28);
       --green: #22c55e;
-      --green-bg: rgba(34, 197, 94, 0.1);
-      --green-border: rgba(34, 197, 94, 0.28);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -63,39 +66,39 @@
       overflow-x: hidden;
     }
 
+    body.modal-open { overflow: hidden; }
     a { color: inherit; text-decoration: none; }
 
-    /* Subtle technical grid */
-    .grid-backdrop {
+    /* Cinematic top vignette */
+    .cinema-bg {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, #000 40%, transparent 100%);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(229, 9, 20, 0.24), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 85% 90%, rgba(229, 9, 20, 0.08), transparent 60%),
+        linear-gradient(180deg, #0b0607 0%, #050505 42%, #050505 100%);
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 22px;
     }
 
-    /* Navigation */
+    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(9, 9, 11, 0.82);
-      backdrop-filter: blur(14px);
+      background: rgba(5, 5, 5, 0.85);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav {
-      height: 68px;
+      height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -103,33 +106,36 @@
     }
 
     .brand {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
       display: flex;
       align-items: center;
       gap: 10px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.1em;
+      color: var(--text);
     }
 
     .brand-mark {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       border-radius: 6px;
-      background: var(--text);
-      color: var(--bg);
+      background: var(--red);
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
       display: grid;
       place-items: center;
-      font-size: 0.85rem;
-      font-weight: 800;
       letter-spacing: 0;
+      box-shadow: 0 0 18px var(--red-glow);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-size: 0.875rem;
+      gap: 26px;
+      font-size: 0.88rem;
+      font-weight: 500;
       color: var(--muted);
     }
 
@@ -139,109 +145,125 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border: 1px solid rgba(229, 9, 20, 0.45);
+      background: rgba(229, 9, 20, 0.12);
       font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--text);
+      color: #fff;
     }
 
     .dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
     }
 
     /* Hero */
     .hero {
-      padding: 84px 0 64px;
+      padding: 88px 0 68px;
       text-align: center;
       border-bottom: 1px solid var(--border);
+    }
+
+    .tag-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 26px;
     }
 
     .tag {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.04);
       font-size: 0.75rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--muted);
-      margin-bottom: 24px;
     }
 
-    .tag strong { color: var(--text); font-weight: 600; }
+    .tag strong { color: #fff; }
+    .tag.accent {
+      border-color: rgba(229, 9, 20, 0.5);
+      background: rgba(229, 9, 20, 0.14);
+      color: #ffccd0;
+    }
 
     .hero h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      font-size: clamp(2.8rem, 7.6vw, 5.6rem);
       font-weight: 700;
-      line-height: 1.02;
+      line-height: 0.98;
       letter-spacing: -0.04em;
-      max-width: 860px;
+      max-width: 900px;
       margin: 0 auto;
     }
 
     .hero h1 span {
-      color: var(--dim);
+      color: var(--red);
     }
 
     .hero p.lead {
-      max-width: 590px;
-      margin: 22px auto 0;
-      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 24px auto 0;
+      font-size: 1.06rem;
       color: var(--muted);
       line-height: 1.65;
     }
 
     /* Countdown */
     .countdown {
-      margin: 34px auto 0;
-      max-width: 440px;
+      margin: 36px auto 0;
+      max-width: 460px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 12px;
-      background: var(--surface);
+      background: rgba(14, 14, 16, 0.9);
       overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
 
-    .cd-cell {
-      padding: 16px 8px;
-    }
-
-    .cd-cell + .cd-cell {
-      border-left: 1px solid var(--border);
-    }
-
+    .cd-cell { padding: 18px 8px; }
+    .cd-cell + .cd-cell { border-left: 1px solid var(--border); }
     .cd-cell strong {
       display: block;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.5rem, 3.8vw, 2.05rem);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: #fff;
     }
-
     .cd-cell small {
+      display: block;
+      margin-top: 6px;
       font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--dim);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--red);
       text-transform: uppercase;
     }
 
     /* Buttons */
     .actions {
-      margin-top: 30px;
+      margin-top: 34px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -253,47 +275,49 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 22px;
-      border-radius: 9px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      padding: 14px 26px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+      transition: background 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
     }
 
     .btn-primary {
-      background: var(--text);
-      color: var(--bg);
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 10px 30px var(--red-glow);
     }
 
     .btn-primary:hover:not(.locked) {
-      background: #e4e4e7;
-      transform: translateY(-1px);
+      background: var(--red-dark);
+      transform: translateY(-2px);
     }
 
     .btn-primary.locked {
-      background: #1c1c21;
+      background: #1b1b20;
       color: var(--muted);
       border-color: var(--border-strong);
+      box-shadow: none;
       cursor: not-allowed;
     }
 
     .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
       border-color: var(--border-strong);
     }
 
     .btn-secondary:hover {
-      background: var(--surface-hover);
-      border-color: #52525b;
+      background: rgba(255, 255, 255, 0.12);
     }
 
     /* Meta strip */
     .meta-strip {
-      margin: 48px auto 0;
-      max-width: 760px;
+      margin: 52px auto 0;
+      max-width: 780px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       border: 1px solid var(--border);
@@ -302,192 +326,230 @@
       overflow: hidden;
     }
 
-    .meta-item {
-      padding: 18px 14px;
-    }
-
-    .meta-item + .meta-item {
-      border-left: 1px solid var(--border);
-    }
-
+    .meta-item { padding: 18px 14px; }
+    .meta-item + .meta-item { border-left: 1px solid var(--border); }
     .meta-item small {
       display: block;
       font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       color: var(--dim);
       text-transform: uppercase;
       margin-bottom: 4px;
     }
+    .meta-item strong { font-size: 0.96rem; font-weight: 700; color: #fff; }
 
-    .meta-item strong {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    /* Section Headers */
+    /* Blocks */
     section.block {
-      padding: 72px 0;
+      padding: 76px 0;
       border-bottom: 1px solid var(--border);
     }
 
     .sec-head {
-      max-width: 600px;
-      margin-bottom: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 38px;
     }
 
     .sec-kicker {
       font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
+      font-weight: 700;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--dim);
-      margin-bottom: 10px;
+      color: var(--red);
+      margin-bottom: 8px;
     }
 
     .sec-head h2 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-size: clamp(1.9rem, 4.2vw, 3rem);
       font-weight: 700;
       letter-spacing: -0.03em;
-      line-height: 1.1;
+      line-height: 1.06;
     }
 
     .sec-head p {
-      margin-top: 12px;
       color: var(--muted);
-      font-size: 0.97rem;
+      font-size: 0.95rem;
+      max-width: 420px;
     }
 
-    /* Bento Features Grid */
+    /* Interactive Bento Cards */
     .bento {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 16px;
     }
 
     .card {
-      background: var(--surface);
+      position: relative;
+      background: linear-gradient(160deg, #121216 0%, #0b0b0d 100%);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 26px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      pointer-events: none;
+      transition: border-color 0.2s ease;
     }
 
     .card:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-hover);
+      transform: translateY(-4px);
+      border-color: rgba(229, 9, 20, 0.7);
+      box-shadow: 0 18px 40px rgba(229, 9, 20, 0.14);
     }
 
-    .card.span-2 {
-      grid-column: span 2;
+    .card.span-2 { grid-column: span 2; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
     }
 
     .card-index {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 0.1em;
+    }
+
+    .tap-hint {
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--dim);
-      letter-spacing: 0.08em;
-      margin-bottom: 18px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover .tap-hint {
+      color: #fff;
+      border-color: rgba(229, 9, 20, 0.6);
     }
 
     .card h3 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin-bottom: 8px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #fff;
     }
 
     .card p {
       color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.6;
+      font-size: 0.92rem;
+      line-height: 1.62;
+    }
+
+    .card-footer {
+      margin-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
     .card-badge {
       display: inline-block;
-      margin-top: 18px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 6px;
       font-size: 0.72rem;
-      font-weight: 600;
-      background: var(--green-bg);
-      color: var(--green);
-      border: 1px solid var(--green-border);
-      width: fit-content;
+      font-weight: 700;
+      background: rgba(229, 9, 20, 0.14);
+      color: #ff6b72;
+      border: 1px solid rgba(229, 9, 20, 0.32);
     }
 
-    /* Support / Contact Grid */
+    .card-arrow {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Support Grid (4 items = 2x2 clean grid) */
     .support-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
     }
 
     .support-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 24px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: border-color 0.2s ease, transform 0.15s ease;
+      gap: 6px;
+      transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
     }
 
     .support-card:hover {
-      border-color: var(--border-strong);
+      border-color: var(--red);
+      background: var(--surface-elevated);
       transform: translateY(-2px);
     }
 
     .support-label {
       font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--dim);
     }
 
     .support-value {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.08rem;
-      font-weight: 600;
-      color: var(--text);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #fff;
       word-break: break-all;
     }
 
     .support-action {
       margin-top: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--green);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--red);
     }
 
-    /* Notice strip */
     .notice {
       margin-top: 24px;
-      padding: 16px 20px;
+      padding: 18px 22px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
-
-    .notice strong { color: var(--text); }
+    .notice strong { color: #fff; }
 
     /* Footer */
     footer {
-      padding: 36px 0;
-      font-size: 0.82rem;
+      padding: 38px 0;
+      font-size: 0.84rem;
       color: var(--dim);
     }
-
     .footer-inner {
       display: flex;
       align-items: center;
@@ -495,13 +557,153 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-
     .footer-brand {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.12em;
+      color: #fff;
+    }
+
+    /* Full-screen Cinematic Feature Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #0d0d10;
+      border: 1px solid rgba(229, 9, 20, 0.45);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
+      transform: translateY(20px) scale(0.98);
+      transition: transform 0.25s ease;
+      position: relative;
+    }
+
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: #17171c;
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover { background: var(--red); border-color: var(--red); }
+
+    .modal-kicker {
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.14em;
-      color: var(--text);
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
     }
+
+    .modal-sheet h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.12;
+      padding-right: 40px;
+    }
+
+    .modal-lead {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .modal-stats {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .m-stat {
+      background: #151519;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 12px;
+    }
+
+    .m-stat small {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+    }
+
+    .m-stat strong {
+      display: block;
+      margin-top: 4px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .modal-section-title {
+      margin-top: 26px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .modal-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .modal-list li {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #141418;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: #d4d4d8;
+      line-height: 1.5;
+    }
+
+    .modal-list li strong { color: #fff; }
 
     /* Toast */
     .toast {
@@ -509,32 +711,30 @@
       bottom: 22px;
       left: 50%;
       transform: translate(-50%, 140%);
-      z-index: 90;
-      padding: 12px 18px;
+      z-index: 120;
+      padding: 12px 20px;
       border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: #141418;
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 500;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+      border: 1px solid rgba(229, 9, 20, 0.5);
+      background: #111114;
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     .toast.show { transform: translate(-50%, 0); }
 
     @media (max-width: 860px) {
       .bento, .support-grid { grid-template-columns: 1fr; }
       .card.span-2 { grid-column: span 1; }
       .nav-links { display: none; }
-      .meta-strip { grid-template-columns: 1fr; }
+      .meta-strip, .modal-stats { grid-template-columns: 1fr; }
       .meta-item + .meta-item { border-left: none; border-top: 1px solid var(--border); }
       .hero { padding: 56px 0 48px; }
     }
   </style>
 </head>
 <body>
-  <div class="grid-backdrop"></div>
+  <div class="cinema-bg"></div>
 
   <header>
     <div class="wrap nav">
@@ -543,8 +743,7 @@
         <span>PIVO</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#features">Platform</a>
-        <a href="#monetization">UPI Rewards</a>
+        <a href="#features">Explore App</a>
         <a href="#support">Official Support</a>
       </nav>
       <div class="status-pill" id="status-pill">
@@ -556,15 +755,17 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="tag">
-        <span>Made in India</span> • <strong>@pivo.developers</strong>
+      <div class="tag-row">
+        <span class="tag accent">🇮🇳 Made in India</span>
+        <a class="tag" href="https://instagram.com/pivo.app" target="_blank" rel="noopener">Official: <strong>@pivo.app</strong></a>
+        <a class="tag" href="https://instagram.com/pivo.developers" target="_blank" rel="noopener">Dev: <strong>@pivo.developers</strong></a>
       </div>
 
-      <h1>Social media,<br /><span>built for real creators.</span></h1>
+      <h1>The New Era of<br /><span>Indian Social Media.</span></h1>
 
       <p class="lead">
-        Reels, Snaps, Live Streaming, Chats, and Squads inside one fast Android app.
-        Earn PIVO Coins with instant UPI cash rewards—no arbitrary bans, no clutter.
+        Reels, Snaps, Live Streaming, Fast Chats, and Squads inside one cinema-grade Android app.
+        Tap any feature below to explore how it works and how creators earn instant UPI cash.
       </p>
 
       <div class="countdown" aria-label="Launch countdown">
@@ -578,7 +779,7 @@
         <a id="download-btn" class="btn btn-primary locked" href="#download" aria-disabled="true">
           Dropping Jan 1, 2027
         </a>
-        <a href="#support" class="btn btn-secondary">Official Support</a>
+        <a href="#features" class="btn btn-secondary">Explore Features</a>
       </div>
 
       <div class="meta-strip">
@@ -599,92 +800,256 @@
 
     <section class="block" id="features">
       <div class="sec-head">
-        <div class="sec-kicker">The Platform</div>
-        <h2>Everything you switch apps for—in one place.</h2>
-        <p>Engineered for everyday Android phones with low-latency performance and clean navigation.</p>
+        <div>
+          <div class="sec-kicker">Interactive Showcase</div>
+          <h2>Tap any card to open full details.</h2>
+        </div>
+        <p>Har feature ke andar poora breakdown hai—kaise kaam karega, kya benefits milenge, aur creator value kaise banegi.</p>
       </div>
 
       <div class="bento">
-        <div class="card span-2">
+        <button type="button" class="card span-2" data-feature="feed">
           <div>
-            <div class="card-index">01 / ALL-IN-ONE FEED</div>
+            <div class="card-top">
+              <span class="card-index">01 / ALL-IN-ONE FEED</span>
+              <span class="tap-hint">Tap to open ↗</span>
+            </div>
             <h3>Reels, Snaps, Stories & Live Streams</h3>
-            <p>Post short vertical videos, share disappearing Snaps, go live with your audience, and build tight communities inside Squads without jumping across four different apps.</p>
+            <p>Short vertical videos, disappearing Snaps, live interactive streams, and Squad communities—built inside one ultra-fast app.</p>
           </div>
-          <span class="card-badge">Zero bloat architecture</span>
-        </div>
+          <div class="card-footer">
+            <span class="card-badge">Zero bloat architecture</span>
+            <span class="card-arrow">Read full guide →</span>
+          </div>
+        </button>
 
-        <div class="card">
+        <button type="button" class="card" data-feature="messaging">
           <div>
-            <div class="card-index">02 / MESSAGING</div>
+            <div class="card-top">
+              <span class="card-index">02 / MESSAGING</span>
+              <span class="tap-hint">Tap to open ↗</span>
+            </div>
             <h3>Fast Chats & Calls</h3>
-            <p>Direct messaging and media sharing built for instant delivery even on average mobile networks.</p>
+            <p>Low-latency direct messaging, voice/video calls, and instant media sharing built for everyday Indian networks.</p>
           </div>
-        </div>
+          <div class="card-footer">
+            <span class="card-badge">Lightweight speed</span>
+            <span class="card-arrow">Open →</span>
+          </div>
+        </button>
 
-        <div class="card" id="monetization">
+        <button type="button" class="card" data-feature="coins">
           <div>
-            <div class="card-index">03 / CREATOR ECONOMY</div>
+            <div class="card-top">
+              <span class="card-index">03 / CREATOR ECONOMY</span>
+              <span class="tap-hint">Tap to open ↗</span>
+            </div>
             <h3>PIVO Coins & UPI Cash</h3>
-            <p>Earn PIVO Coins from your content and live streams, and cash out directly through instant UPI rewards.</p>
+            <p>Earn PIVO Coins from Reels, Live Streams, and daily streaks—and convert them into real instant UPI cash rewards.</p>
           </div>
-          <span class="card-badge">Instant UPI payout model</span>
-        </div>
+          <div class="card-footer">
+            <span class="card-badge">Instant UPI payout model</span>
+            <span class="card-arrow">See value →</span>
+          </div>
+        </button>
 
-        <div class="card span-2">
+        <button type="button" class="card span-2" data-feature="moderation">
           <div>
-            <div class="card-index">04 / TRUST & POLICY</div>
+            <div class="card-top">
+              <span class="card-index">04 / TRUST & POLICY</span>
+              <span class="tap-hint">Tap to open ↗</span>
+            </div>
             <h3>Fair Moderation. No Arbitrary Bans.</h3>
-            <p>Creators deserve clear rules. PIVO commits to transparent moderation so your account and audience aren't wiped out overnight by random automated errors.</p>
+            <p>Clear human-first rules so your account, content, and hard-earned audience never disappear overnight due to random bot errors.</p>
           </div>
-        </div>
+          <div class="card-footer">
+            <span class="card-badge">Creator protection</span>
+            <span class="card-arrow">View policy →</span>
+          </div>
+        </button>
       </div>
     </section>
 
     <section class="block" id="support">
       <div class="sec-head">
-        <div class="sec-kicker">Official Channels</div>
-        <h2>Reach the PIVO team directly.</h2>
-        <p>Only trust the verified contact details listed below for beta access, bug reports, or creator queries.</p>
+        <div>
+          <div class="sec-kicker">Official Channels</div>
+          <h2>Connect with the PIVO team.</h2>
+        </div>
+        <p>Sirf in verified accounts aur contact details par bharosa karein.</p>
       </div>
 
       <div class="support-grid">
-        <a class="support-card" href="https://wa.me/917464963392" target="_blank" rel="noopener">
-          <span class="support-label">WhatsApp Support</span>
-          <span class="support-value">+91 74649 63392</span>
-          <span class="support-action">Message on WhatsApp →</span>
-        </a>
-
-        <a class="support-card" href="mailto:pivo.apps.support@gmail.com">
-          <span class="support-label">Email Support</span>
-          <span class="support-value">pivo.apps.support@gmail.com</span>
-          <span class="support-action">Send an Email →</span>
+        <a class="support-card" href="https://instagram.com/pivo.app" target="_blank" rel="noopener">
+          <span class="support-label">Official Brand Instagram</span>
+          <span class="support-value">@pivo.app</span>
+          <span class="support-action">Follow @pivo.app →</span>
         </a>
 
         <a class="support-card" href="https://instagram.com/pivo.developers" target="_blank" rel="noopener">
-          <span class="support-label">Official Instagram</span>
+          <span class="support-label">Developer Updates</span>
           <span class="support-value">@pivo.developers</span>
-          <span class="support-action">Follow Updates →</span>
+          <span class="support-action">Follow @pivo.developers →</span>
+        </a>
+
+        <a class="support-card" href="https://wa.me/917464963392" target="_blank" rel="noopener">
+          <span class="support-label">WhatsApp Support</span>
+          <span class="support-value">+91 74649 63392</span>
+          <span class="support-action">Chat on WhatsApp →</span>
+        </a>
+
+        <a class="support-card" href="mailto:pivo.apps.support@gmail.com">
+          <span class="support-label">Official Email Support</span>
+          <span class="support-value">pivo.apps.support@gmail.com</span>
+          <span class="support-action">Send Email →</span>
         </a>
       </div>
 
       <div class="notice">
-        <strong>Official Website Notice:</strong> Always download the PIVO APK exclusively from <strong>pivoapp.pages.dev</strong>. We are an independent Indian social media platform and are not affiliated with Plivo, Pivo Inc., or Piveo.
+        <strong>Official Notice:</strong> Download PIVO APK exclusively from <strong>pivoapp.pages.dev</strong>. PIVO is an independent Indian social media platform and is not affiliated with Plivo, Pivo Inc., or Piveo.
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap footer-inner">
-      <div class="footer-brand">PIVO.</div>
+      <div class="footer-brand">PIVO</div>
       <div id="live-ticker">Official drop unlocks Jan 1, 2027 at 00:00 IST.</div>
       <div>© 2026–2027 PIVO</div>
     </div>
   </footer>
 
+  <!-- Interactive Feature Detail Modal -->
+  <div class="modal-backdrop" id="feature-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <button class="modal-close" id="modal-close" aria-label="Close details">×</button>
+      <div class="modal-kicker" id="modal-kicker"></div>
+      <h2 id="modal-title"></h2>
+      <p class="modal-lead" id="modal-lead"></p>
+
+      <div class="modal-stats" id="modal-stats"></div>
+
+      <div class="modal-section-title" id="modal-list-title">How it works</div>
+      <ul class="modal-list" id="modal-list"></ul>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
+    const FEATURE_DATA = {
+      feed: {
+        kicker: "01 / ALL-IN-ONE FEED",
+        title: "Reels, Snaps, Stories & Live Streams",
+        lead: "Ek hi app ke andar apna poora social circle aur creator audience manage karo. Alag-alag apps switch karne ki zaroorat khatam.",
+        stats: [
+          { label: "Content Types", value: "Reels • Snaps • Live" },
+          { label: "Communities", value: "PIVO Squads" },
+          { label: "Discovery", value: "Creator-First Feed" }
+        ],
+        listTitle: "What you get inside PIVO",
+        items: [
+          "<strong>Vertical Reels:</strong> Smooth, fast-loading short videos with trending audio and fresh creator discovery.",
+          "<strong>Snaps & Stories:</strong> Share raw daily moments that disappear automatically after viewing or 24 hours.",
+          "<strong>Live Streaming:</strong> Go live directly with followers, chat in real time, and unlock live gifts/rewards.",
+          "<strong>Squads:</strong> Build private or public communities around gaming, tech, comedy, college, or your city."
+        ]
+      },
+      messaging: {
+        kicker: "02 / MESSAGING",
+        title: "Fast Chats & Calls",
+        lead: "Everyday Android phones aur average mobile data networks par bhi super-fast messaging aur clear calling experience.",
+        stats: [
+          { label: "Speed", value: "Low-Latency Sync" },
+          { label: "Media", value: "Photos & Voice Notes" },
+          { label: "Privacy", value: "Control Who DMs You" }
+        ],
+        listTitle: "How messaging works",
+        items: [
+          "<strong>Instant DMs:</strong> One-tap text messages, reactions, and quick media sharing without lag.",
+          "<strong>Group & Squad Chats:</strong> Keep your friends and community connected in organized channels.",
+          "<strong>Voice & Video Calls:</strong> Optimized compression so calls stay stable even when signal fluctuates.",
+          "<strong>Clean Inbox:</strong> Message requests separated from close friends—no spam clutter."
+        ]
+      },
+      coins: {
+        kicker: "03 / CREATOR ECONOMY",
+        title: "PIVO Coins & Instant UPI Cash",
+        lead: "PIVO ka sabse bada focus hai Indian creators ko real value dena—sirf likes aur views nahi, seedha measurable reward.",
+        stats: [
+          { label: "Reward Unit", value: "PIVO Coins" },
+          { label: "Payout Method", value: "Direct UPI Cash" },
+          { label: "Launch Plan", value: "Rolling Out 2027" }
+        ],
+        listTitle: "How PIVO Coins work & build value",
+        items: [
+          "<strong>Earn Coins Naturally:</strong> Original Reels engagement, active Live Streams, daily streaks, and community participation earn PIVO Coins.",
+          "<strong>Transparent Coin Value:</strong> In-app wallet mein aapko real-time coin balance aur eligible UPI cash value clearly dikhegi (final conversion rate launch policy ke saath confirm hoga).",
+          "<strong>Instant UPI Rewards:</strong> Minimum payout threshold cross karte hi verified creators seedha apne UPI ID par withdrawal request daal sakenge.",
+          "<strong>Anti-Spam Protection:</strong> Fake bots ya duplicate spam se coins nahi milenge, taaki genuine creators ki value strong rahe."
+        ]
+      },
+      moderation: {
+        kicker: "04 / TRUST & POLICY",
+        title: "Fair Moderation. No Arbitrary Bans.",
+        lead: "Aajkal creators ko sabse bada dar bina wajah account disable hone ka hota hai. PIVO transparent aur fair rules ke saath ban raha hai.",
+        stats: [
+          { label: "Review System", value: "Human-First Appeals" },
+          { label: "Rule Clarity", value: "Clear Strike Reasons" },
+          { label: "Support", value: "Direct WhatsApp/Email" }
+        ],
+        listTitle: "How creator safety works",
+        items: [
+          "<strong>No Blind Bot Bans:</strong> Automated flags seedha permanent account wipe nahi karenge—serious actions se pehle proper review hoga.",
+          "<strong>Clear Explanations:</strong> Agar koi post remove hoti hai, to exact reason aur rule clearly bataya jayega.",
+          "<strong>Fast Appeal Path:</strong> Users direct app support, email (pivo.apps.support@gmail.com) ya WhatsApp (+91 74649 63392) se issue raise kar sakenge.",
+          "<strong>Safe Community:</strong> Scams, harassment, aur impersonation par strict action—genuine creators ke liye zero tension."
+        ]
+      }
+    };
+
+    const modal = document.getElementById("feature-modal");
+    const modalClose = document.getElementById("modal-close");
+
+    function openFeatureModal(key) {
+      const data = FEATURE_DATA[key];
+      if (!data) return;
+
+      document.getElementById("modal-kicker").textContent = data.kicker;
+      document.getElementById("modal-title").textContent = data.title;
+      document.getElementById("modal-lead").textContent = data.lead;
+      document.getElementById("modal-list-title").textContent = data.listTitle;
+
+      document.getElementById("modal-stats").innerHTML = data.stats
+        .map(s => `<div class="m-stat"><small>${s.label}</small><strong>${s.value}</strong></div>`)
+        .join("");
+
+      document.getElementById("modal-list").innerHTML = data.items
+        .map(item => `<li>${item}</li>`)
+        .join("");
+
+      modal.classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeFeatureModal() {
+      modal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    document.querySelectorAll("[data-feature]").forEach(btn => {
+      btn.addEventListener("click", () => openFeatureModal(btn.dataset.feature));
+    });
+
+    modalClose.addEventListener("click", closeFeatureModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeFeatureModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeFeatureModal();
+    });
+
+    // Launch & APK logic
     const APK_DOWNLOAD_URL = "https://github.com/andexmml-gif/pivo/releases/latest/download/app-debug.apk";
     const VERSION_JSON_URL = "./version.json";
     const LAUNCH_TIMESTAMP = new Date("2027-01-01T00:00:00+05:30").getTime();

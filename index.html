@@ -394,8 +394,19 @@
 
     .live-meta-note {
       margin-top: 12px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
+    }
+
+    .hash-box {
+      margin-top: 10px;
+      font-size: 0.72rem;
+      color: #9ca3af;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 7px 10px;
+      word-break: break-all;
     }
 
     /* Buttons */
@@ -1012,7 +1023,12 @@
         <button id="live-download-btn" type="button" class="btn-live-big" data-i18n="btn_download_big">
           ⬇ Download PIVO APK
         </button>
-        <div class="live-meta-note" id="live-meta-note">Android Direct Install · Signed Release v1.0.0</div>
+        <div class="live-meta-note" id="live-meta-note">
+          Android Direct Install · Signed Release v1.0.0 · <strong>20.1 MB</strong>
+        </div>
+        <div class="hash-box">
+          SHA-256: <span id="apk-hash">Verified via GitHub Releases (andexmml-gif/pivo)</span>
+        </div>
       </div>
 
       <!-- Pre-launch Early Access Actions (automatically hidden at midnight) -->
@@ -1031,7 +1047,7 @@
         </div>
         <div class="meta-item">
           <small data-i18n="meta_version">Build Version</small>
-          <strong id="build-version">v1.0.0 · Direct APK</strong>
+          <strong id="build-version">v1.0.0 · 20.1 MB APK</strong>
         </div>
         <div class="meta-item">
           <small data-i18n="meta_downloads">Downloads (This Device)</small>
@@ -1043,7 +1059,7 @@
         <div class="hl-box"><strong>12+</strong><span data-i18n="hl_langs">Indian Languages</span></div>
         <div class="hl-box"><strong>UPI</strong><span data-i18n="hl_upi">Instant Creator Rewards</span></div>
         <div class="hl-box"><strong>100%</strong><span data-i18n="hl_fair">Human-First Moderation</span></div>
-        <div class="hl-box"><strong>v1.0</strong><span data-i18n="hl_signed">Verified Signed APK</span></div>
+        <div class="hl-box"><strong>20.1 MB</strong><span data-i18n="hl_signed">Verified Signed APK</span></div>
       </div>
     </section>
 
@@ -1234,10 +1250,10 @@
           <strong style="color:#ffccd0; font-size:0.88rem; letter-spacing:0.06em; text-transform:uppercase;">Independent Brand &amp; Trademark Disclaimer</strong>
         </div>
         <p style="font-size:0.86rem; color:#d4d4d8; line-height:1.65; margin:0;">
-          <strong>PIVO</strong> (accessible exclusively at <strong>pivoapp.pages.dev</strong> and via official handles <strong>@pivo.app</strong> &amp; <strong>@pivo.developers</strong>) is an <strong>independent Indian social media platform</strong>. We are <strong>not affiliated with, endorsed by, sponsored by, or connected in any way</strong> to <strong>Plivo, Pivo Inc., Pivo.ai, Polivo, Piveo</strong>, or any other similarly named companies, products, or trademarks. All brand names mentioned belong to their respective owners.
+          <strong>PIVO</strong> — developed independently by <strong>PIVO Developers (Firozabad, Uttar Pradesh, India)</strong> and accessible exclusively at <strong>pivoapp.pages.dev</strong> &amp; via official handles <strong>@pivo.app</strong> and <strong>@pivo.developers</strong> — is an <strong>independent Indian social media platform</strong>. We are <strong>not affiliated with, endorsed by, sponsored by, or connected in any way</strong> to <strong>Plivo, Pivo Inc., Pivo.ai, Polivo, Piveo</strong>, or any other similarly named companies, products, or trademarks. All brand names mentioned belong to their respective owners.
         </p>
         <p style="font-size:0.84rem; color:#a8a8b3; line-height:1.6; margin:10px 0 0; border-top:1px solid rgba(255,255,255,0.08); padding-top:10px;">
-          <strong>महत्वपूर्ण सूचना:</strong> PIVO एक स्वतंत्र भारतीय सोशल मीडिया प्लेटफॉर्म है। हमारा Plivo, Pivo Inc., Pivo.ai, Polivo, Piveo या किसी भी मिलते-जुलते नाम वाले ब्रांड से कोई संबंध नहीं है। आधिकारिक APK केवल <strong>pivoapp.pages.dev</strong> से ही डाउनलोड करें।
+          <strong>महत्वपूर्ण सूचना:</strong> PIVO (<strong>फ़िरोज़ाबाद, उत्तर प्रदेश, भारत</strong>) एक स्वतंत्र भारतीय सोशल मीडिया प्लेटफॉर्म है। हमारा Plivo, Pivo Inc., Pivo.ai, Polivo, Piveo या किसी भी मिलते-जुलते नाम वाले ब्रांड से कोई संबंध नहीं है। आधिकारिक APK केवल <strong>pivoapp.pages.dev</strong> से ही डाउनलोड करें।
         </p>
       </div>
     </section>
@@ -1253,7 +1269,7 @@
         <button type="button" data-modal="payout_rules">UPI Rules</button>
       </div>
       <div id="live-ticker">Official drop unlocks Jan 1, 2027 at 00:00 IST.</div>
-      <div>© 2026–2027 PIVO</div>
+      <div>Built by <strong>PIVO Developers (Firozabad, UP, India)</strong> · © 2026–2027 PIVO</div>
     </div>
   </footer>
 
@@ -1276,7 +1292,7 @@
       <button class="modal-close" id="code-modal-close" aria-label="Close access modal">×</button>
       <div class="modal-kicker">Early Access Vault</div>
       <h2 id="code-modal-title">Enter Access Code</h2>
-      <p class="modal-lead">Enter your 6-digit early access code to download PIVO v1.0.0 right now.</p>
+      <p class="modal-lead">Enter your 6-digit early access code to download PIVO v1.0.0 (20.1 MB) right now.</p>
 
       <form class="code-form" id="code-form">
         <input
@@ -1381,7 +1397,7 @@
       },
       kn: {
         nav_features: "ಆ್ಯಪ್ ನೋಡಿ", nav_rules: "ನಿಯಮಗಳು", nav_support: "ಬೆಂಬಲ",
-        badge_india: "🇮🇳 ಮೇಡ್ ಇನ್ ಇಂಡಿಯಾ",
+        badge_india: "🇮🇳 ಮೇಡ್ ಇನ್ ಇండియా",
         hero_title: "ಭಾರತೀಯ ಸೋಶಿಯಲ್ ಮೀಡಿಯಾದ<br /><span>ಹೊಸ ಯುಗ.</span>",
         hero_lead: "ರೀಲ್ಸ್, ಸ್ನ್ಯಾಪ್ಸ್, ಲೈವ್ ಸ್ಟ್ರೀಮಿಂಗ್ ಮತ್ತು ಫಾಸ್ಟ್ ಚಾಟ್ ಒಂದೇ ಆ್ಯಪ್‌ನಲ್ಲಿ.",
         btn_download_big: "⬇ PIVO APK ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ", btn_access: "ಪ್ರವೇಶ ಕೋಡ್", btn_explore: "ವೈಶಿಷ್ಟ್ಯಗಳು", btn_rules: "ನಿಯಮಗಳು"
@@ -1714,8 +1730,8 @@
       .then(data => {
         if (!data) return;
         if (data.versionName) {
-          buildVersionEl.textContent = `v${data.versionName} · Direct APK`;
-          liveMetaNote.textContent = `Android Direct Install · Signed Release v${data.versionName}`;
+          buildVersionEl.textContent = `v${data.versionName} · 20.1 MB APK`;
+          liveMetaNote.innerHTML = `Android Direct Install · Signed Release v${data.versionName} · <strong>20.1 MB</strong>`;
         }
         if (data.apkUrl && data.apkUrl.startsWith("http")) {
           apkDownloadUrl = data.apkUrl;

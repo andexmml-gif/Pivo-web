@@ -637,14 +637,7 @@
     }
 
     /* Rules & Legal Grid */
-    .legal-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    /* Support Grid */
-    .support-grid {
+    .legal-grid, .support-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
@@ -691,12 +684,13 @@
       color: var(--red);
     }
 
+    /* Warning Disclaimer Box */
     .notice {
-      margin-top: 24px;
-      padding: 18px 22px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(14, 14, 18, 0.9);
+      margin-top: 26px;
+      padding: 22px 24px;
+      border-radius: 14px;
+      border: 1px solid rgba(229, 9, 20, 0.55);
+      background: rgba(229, 9, 20, 0.08);
       font-size: 0.86rem;
       color: var(--muted);
     }
@@ -1021,7 +1015,7 @@
         <div class="live-meta-note" id="live-meta-note">Android Direct Install · Signed Release v1.0.0</div>
       </div>
 
-      <!-- Pre-launch Early Access Actions -->
+      <!-- Pre-launch Early Access Actions (automatically hidden at midnight) -->
       <div class="actions" id="hero-actions">
         <button id="download-btn" type="button" class="btn btn-primary" data-i18n="btn_access">
           Enter Access Code
@@ -1233,9 +1227,18 @@
         </a>
       </div>
 
+      <!-- Independent Brand & Trademark Warning Box -->
       <div class="notice">
-        <strong data-i18n="notice_label">Official Notice:</strong>
-        <span data-i18n="notice_text">Download PIVO APK exclusively from pivoapp.pages.dev. PIVO is an independent Indian social media platform and is not affiliated with Plivo, Pivo Inc., or Piveo.</span>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+          <span style="color:#ff4d57; font-size:1.05rem;">⚠️</span>
+          <strong style="color:#ffccd0; font-size:0.88rem; letter-spacing:0.06em; text-transform:uppercase;">Independent Brand &amp; Trademark Disclaimer</strong>
+        </div>
+        <p style="font-size:0.86rem; color:#d4d4d8; line-height:1.65; margin:0;">
+          <strong>PIVO</strong> (accessible exclusively at <strong>pivoapp.pages.dev</strong> and via official handles <strong>@pivo.app</strong> &amp; <strong>@pivo.developers</strong>) is an <strong>independent Indian social media platform</strong>. We are <strong>not affiliated with, endorsed by, sponsored by, or connected in any way</strong> to <strong>Plivo, Pivo Inc., Pivo.ai, Polivo, Piveo</strong>, or any other similarly named companies, products, or trademarks. All brand names mentioned belong to their respective owners.
+        </p>
+        <p style="font-size:0.84rem; color:#a8a8b3; line-height:1.6; margin:10px 0 0; border-top:1px solid rgba(255,255,255,0.08); padding-top:10px;">
+          <strong>महत्वपूर्ण सूचना:</strong> PIVO एक स्वतंत्र भारतीय सोशल मीडिया प्लेटफॉर्म है। हमारा Plivo, Pivo Inc., Pivo.ai, Polivo, Piveo या किसी भी मिलते-जुलते नाम वाले ब्रांड से कोई संबंध नहीं है। आधिकारिक APK केवल <strong>pivoapp.pages.dev</strong> से ही डाउनलोड करें।
+        </p>
       </div>
     </section>
   </main>
@@ -1316,7 +1319,6 @@
         feat_kicker: "Interactive Showcase", feat_title: "Tap any card to open full details.", feat_desc: "Complete breakdown of features, creator benefits, and platform value.",
         rules_kicker: "Rules & Legal Center", rules_title: "Terms, Guidelines & Privacy Policy.", rules_desc: "Tap any card to read full rules and regulations for using PIVO and earning rewards.",
         sup_kicker: "Official Channels", sup_title: "Connect with the PIVO team.", sup_desc: "Trust only these verified official handles and support channels.",
-        notice_label: "Official Notice:", notice_text: "Download PIVO APK exclusively from pivoapp.pages.dev. PIVO is an independent Indian social media platform.",
         tap_open: "Tap to open ↗", read_more: "Read full guide →"
       },
       hi: {
@@ -1332,7 +1334,6 @@
         feat_kicker: "इंटरएक्टिव शोकेस", feat_title: "पूरी जानकारी के लिए किसी भी कार्ड पर टैप करें।", feat_desc: "हर फीचर का पूरा विवरण—कैसे काम करता है और क्रिएटर्स को क्या फायदा मिलेगा।",
         rules_kicker: "नियम एवं कानूनी केंद्र", rules_title: "नियम, गाइडलाइंस और प्राइवेसी पॉलिसी।", rules_desc: "PIVO के उपयोग, सुरक्षा और पेआउट से जुड़े सभी नियम जानने के लिए नीचे टैप करें।",
         sup_kicker: "ऑफिशियल चैनल्स", sup_title: "PIVO टीम से जुड़ें।", sup_desc: "सिर्फ इन वेरिफाइड अकाउंट्स और सपोर्ट चैनलों पर ही भरोसा करें।",
-        notice_label: "आधिकारिक सूचना:", notice_text: "PIVO APK सिर्फ pivoapp.pages.dev से ही डाउनलोड करें। यह एक स्वतंत्र भारतीय सोशल मीडिया प्लेटफॉर्म है।",
         tap_open: "खोलने के लिए टैप करें ↗", read_more: "पूरा गाइड पढ़ें →"
       },
       mr: {

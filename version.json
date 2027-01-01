@@ -1,7 +1,7 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0",
-  "apkUrl": "https://github.com/andexmml-gif/pivo/releases/download/v1.0.0/app-release-signed.apk",
-  "notes": "",
+  "versionCode": 3,
+  "versionName": "1.0.2",
+  "apkUrl": "https://github.com/andexmml-gif/pivo/releases/download/V1.0.2/app-release.apk",
+  "notes": "Naya update: bugs fix aur behtar in-app update.",
   "mandatory": false
 }

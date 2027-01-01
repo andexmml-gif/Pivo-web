@@ -407,6 +407,16 @@
       color: var(--muted);
     }
 
+    .release-notes-note {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #dcfce7;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
     .hash-box {
       margin-top: 10px;
       font-size: 0.72rem;
@@ -567,6 +577,12 @@
       overflow: hidden;
     }
 
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(229, 9, 20, 0.75);
+      box-shadow: 0 20px 44px rgba(229, 9, 20, 0.16), 0 0 24px var(--purple-glow);
+    }
+
     .card.span-2 { grid-column: span 2; }
     .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
     .card-index { font-family: 'Space Grotesk', sans-serif; font-size: 0.74rem; font-weight: 700; color: var(--red); letter-spacing: 0.1em; }
@@ -578,7 +594,8 @@
     .card-arrow { font-size: 0.85rem; font-weight: 700; color: #fff; }
 
     .legal-grid, .support-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .support-card { background: rgba(14, 14, 18, 0.9); border: 1px solid var(--border); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 6px; }
+    .support-card { background: rgba(14, 14, 18, 0.9); border: 1px solid var(--border); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease; }
+    .support-card:hover { border-color: var(--red); background: var(--surface-elevated); transform: translateY(-2px); }
     .support-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
     .support-value { font-family: 'Space Grotesk', sans-serif; font-size: 1.18rem; font-weight: 700; color: #fff; word-break: break-all; }
     .support-action { margin-top: 8px; font-size: 0.84rem; font-weight: 700; color: var(--red); }
@@ -591,12 +608,14 @@
     .footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.12em; color: #fff; }
     .footer-legal-links { display: flex; flex-wrap: wrap; gap: 16px; }
     .footer-legal-links button { background: none; border: none; color: var(--muted); font-size: 0.82rem; cursor: pointer; }
+    .footer-legal-links button:hover { color: #fff; }
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; padding: 18px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
     .modal-backdrop.open { opacity: 1; pointer-events: auto; }
     .modal-sheet { width: 100%; max-width: 720px; max-height: 88vh; overflow-y: auto; background: #0d0d11; border: 1px solid rgba(229, 9, 20, 0.45); border-radius: 18px; padding: 32px 28px; position: relative; }
     .modal-sheet.compact { max-width: 420px; text-align: center; }
     .modal-close { position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-strong); background: #17171c; color: #fff; font-size: 1.2rem; cursor: pointer; display: grid; place-items: center; }
+    .modal-close:hover { background: var(--red); border-color: var(--red); }
     .modal-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
     .modal-sheet h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 700; line-height: 1.15; }
     .modal-lead { margin-top: 12px; color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
@@ -607,6 +626,7 @@
     .modal-section-title { margin-top: 26px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; margin-bottom: 12px; }
     .modal-list { list-style: none; display: grid; gap: 10px; }
     .modal-list li { padding: 12px 14px; border-radius: 10px; background: #141419; border: 1px solid var(--border); font-size: 0.9rem; color: #d4d4d8; line-height: 1.55; }
+    .modal-list li strong { color: #fff; }
     .code-form { margin-top: 22px; display: grid; gap: 12px; }
     .code-input { width: 100%; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border-strong); background: #141419; color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; text-align: center; letter-spacing: 0.28em; outline: none; }
     .code-status { min-height: 22px; font-size: 0.9rem; font-weight: 600; margin-top: 4px; }
@@ -685,11 +705,14 @@
 
       <div class="live-download-box" id="live-download-box">
         <div class="live-badge" data-i18n="live_badge">● PIVO is Officially Live</div>
-        <button id="live-download-btn" type="button" class="btn-live-big" data-i18n="btn_download_big">
-          ⬇ Download PIVO APK
-        </button>
+        <a id="live-download-btn" href="https://github.com/andexmml-gif/pivo/releases/download/V1.0.2/app-release.apk" download="PIVO-v1.0.2.apk" class="btn-live-big" data-i18n="btn_download_big">
+          ⬇ Download PIVO APK (v1.0.2)
+        </a>
         <div class="live-meta-note" id="live-meta-note">
-          Android Direct Install · Signed Release v1.0.2 · <strong>18.2 MB</strong>
+          Android Direct Install · Signed Release v1.0.2 (Code 3) · <strong>Optional Update</strong>
+        </div>
+        <div class="release-notes-note" id="release-notes-note">
+          Naya update: bugs fix aur behtar in-app update.
         </div>
         <div class="hash-box">
           Release Channel: <span id="apk-hash">https://github.com/andexmml-gif/pivo/releases/download/V1.0.2/app-release.apk</span>
@@ -731,7 +754,7 @@
         </div>
         <div class="meta-item">
           <small data-i18n="meta_version">Build Version</small>
-          <strong id="build-version">v1.0.2 · 18.2 MB APK</strong>
+          <strong id="build-version">v1.0.2 · Code 3 APK</strong>
         </div>
         <div class="meta-item">
           <small data-i18n="meta_downloads">Downloads (This Device)</small>
@@ -743,7 +766,7 @@
         <div class="hl-box"><strong>12+</strong><span data-i18n="hl_langs">Indian Languages</span></div>
         <div class="hl-box"><strong>UPI</strong><span data-i18n="hl_upi">Instant Creator Rewards</span></div>
         <div class="hl-box"><strong>100%</strong><span data-i18n="hl_fair">Human-First Moderation</span></div>
-        <div class="hl-box"><strong id="hl-apk-size">18.2 MB</strong><span data-i18n="hl_signed">Verified Signed APK</span></div>
+        <div class="hl-box"><strong id="hl-apk-ver">v1.0.2</strong><span data-i18n="hl_signed">Verified Signed APK</span></div>
       </div>
     </section>
 
@@ -759,32 +782,32 @@
         <button type="button" class="card span-2" data-modal="feed">
           <div>
             <div class="card-top"><span class="card-index">01 / ALL-IN-ONE FEED</span><span class="tap-hint" data-i18n="tap_open">Tap to open ↗</span></div>
-            <h3>Reels, Snaps, Stories & Live Streams</h3>
-            <p>Short vertical videos, disappearing Snaps, live interactive streams, and Squad communities—built inside one ultra-fast app.</p>
+            <h3 data-i18n="f1_title">Reels, Snaps, Stories & Live Streams</h3>
+            <p data-i18n="f1_desc">Short vertical videos, disappearing Snaps, live interactive streams, and Squad communities—built inside one ultra-fast app.</p>
           </div>
-          <div class="card-footer"><span class="card-badge">Zero bloat architecture</span><span class="card-arrow">Read full guide →</span></div>
+          <div class="card-footer"><span class="card-badge">Zero bloat architecture</span><span class="card-arrow" data-i18n="read_more">Read full guide →</span></div>
         </button>
         <button type="button" class="card" data-modal="messaging">
           <div>
             <div class="card-top"><span class="card-index">02 / MESSAGING</span><span class="tap-hint" data-i18n="tap_open">Tap to open ↗</span></div>
-            <h3>Fast Chats & Calls</h3>
-            <p>Low-latency direct messaging, voice/video calls, and instant media sharing built for everyday Indian networks.</p>
+            <h3 data-i18n="f2_title">Fast Chats & Calls</h3>
+            <p data-i18n="f2_desc">Low-latency direct messaging, voice/video calls, and instant media sharing built for everyday Indian networks.</p>
           </div>
           <div class="card-footer"><span class="card-badge">Lightweight speed</span><span class="card-arrow">Open →</span></div>
         </button>
         <button type="button" class="card" data-modal="coins">
           <div>
             <div class="card-top"><span class="card-index">03 / CREATOR ECONOMY</span><span class="tap-hint" data-i18n="tap_open">Tap to open ↗</span></div>
-            <h3>PIVO Coins & UPI Cash</h3>
-            <p>Earn PIVO Coins from Reels, Live Streams, and daily streaks—and convert them into real instant UPI cash rewards.</p>
+            <h3 data-i18n="f3_title">PIVO Coins & UPI Cash</h3>
+            <p data-i18n="f3_desc">Earn PIVO Coins from Reels, Live Streams, and daily streaks—and convert them into real instant UPI cash rewards.</p>
           </div>
           <div class="card-footer"><span class="card-badge">Instant UPI payout model</span><span class="card-arrow">See value →</span></div>
         </button>
         <button type="button" class="card span-2" data-modal="moderation">
           <div>
             <div class="card-top"><span class="card-index">04 / TRUST & POLICY</span><span class="tap-hint" data-i18n="tap_open">Tap to open ↗</span></div>
-            <h3>Fair Moderation. No Arbitrary Bans.</h3>
-            <p>Clear human-first rules so your account, content, and hard-earned audience never disappear overnight due to random bot errors.</p>
+            <h3 data-i18n="f4_title">Fair Moderation. No Arbitrary Bans.</h3>
+            <p data-i18n="f4_desc">Clear human-first rules so your account, content, and hard-earned audience never disappear overnight due to random bot errors.</p>
           </div>
           <div class="card-footer"><span class="card-badge">Creator protection</span><span class="card-arrow">View policy →</span></div>
         </button>
@@ -801,19 +824,19 @@
       </div>
       <div class="legal-grid">
         <button type="button" class="card" data-modal="terms">
-          <div><div class="card-top"><span class="card-index">LEGAL 01</span><span class="tap-hint">Tap to open ↗</span></div><h3>Terms & Conditions</h3><p>Account eligibility, user responsibilities, intellectual property, and official rules for using PIVO services.</p></div>
+          <div><div class="card-top"><span class="card-index">LEGAL 01</span><span class="tap-hint" data-i18n="tap_open">Tap to open ↗</span></div><h3>Terms & Conditions</h3><p>Account eligibility, user responsibilities, intellectual property, and official rules for using PIVO services.</p></div>
           <div class="card-footer"><span class="card-badge">नियम व शर्तें</span><span class="card-arrow">Read →</span></div>
         </button>
         <button type="button" class="card" data-modal="guidelines">
-          <div><div class="card-top"><span class="card-index">LEGAL 02</span><span class="tap-hint">Tap to open ↗</span></div><h3>Community Guidelines</h3><p>Strict policy against spam, harassment, scams, impersonation, and harmful content to keep PIVO safe.</p></div>
+          <div><div class="card-top"><span class="card-index">LEGAL 02</span><span class="tap-hint" data-i18n="tap_open">Tap to open ↗</span></div><h3>Community Guidelines</h3><p>Strict policy against spam, harassment, scams, impersonation, and harmful content to keep PIVO safe.</p></div>
           <div class="card-footer"><span class="card-badge">कम्युनिटी नियम</span><span class="card-arrow">Read →</span></div>
         </button>
         <button type="button" class="card" data-modal="privacy">
-          <div><div class="card-top"><span class="card-index">LEGAL 03</span><span class="tap-hint">Tap to open ↗</span></div><h3>Privacy Policy</h3><p>How your profile data, chats, and account settings are protected and never sold to third-party brokers.</p></div>
+          <div><div class="card-top"><span class="card-index">LEGAL 03</span><span class="tap-hint" data-i18n="tap_open">Tap to open ↗</span></div><h3>Privacy Policy</h3><p>How your profile data, chats, and account settings are protected and never sold to third-party brokers.</p></div>
           <div class="card-footer"><span class="card-badge">प्राइवेसी पॉलिसी</span><span class="card-arrow">Read →</span></div>
         </button>
         <button type="button" class="card" data-modal="payout_rules">
-          <div><div class="card-top"><span class="card-index">LEGAL 04</span><span class="tap-hint">Tap to open ↗</span></div><h3>PIVO Coins & UPI Payout Rules</h3><p>Eligibility, anti-fraud checks, minimum withdrawal threshold, and instant UPI settlement terms.</p></div>
+          <div><div class="card-top"><span class="card-index">LEGAL 04</span><span class="tap-hint" data-i18n="tap_open">Tap to open ↗</span></div><h3>PIVO Coins & UPI Payout Rules</h3><p>Eligibility, anti-fraud checks, minimum withdrawal threshold, and instant UPI settlement terms.</p></div>
           <div class="card-footer"><span class="card-badge">पेआउट नियम</span><span class="card-arrow">Read →</span></div>
         </button>
       </div>
@@ -833,9 +856,17 @@
         <a class="support-card" href="https://wa.me/917464963392" target="_blank" rel="noopener"><span class="support-label">WhatsApp Support</span><span class="support-value">+91 74649 63392</span><span class="support-action">Chat on WhatsApp →</span></a>
         <a class="support-card" href="mailto:pivo.apps.support@gmail.com"><span class="support-label">Official Email Support</span><span class="support-value">pivo.apps.support@gmail.com</span><span class="support-action">Send Email →</span></a>
       </div>
+
       <div class="notice">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+          <span style="color:#ff4d57; font-size:1.05rem;">⚠️</span>
+          <strong style="color:#ffccd0; font-size:0.88rem; letter-spacing:0.06em; text-transform:uppercase;">Independent Brand &amp; Trademark Disclaimer</strong>
+        </div>
         <p style="font-size:0.86rem; color:#d4d4d8; line-height:1.65; margin:0;">
-          <strong>PIVO</strong> — founded and developed independently by <strong>Naitik Singh (PIVO Developers, Firozabad, Uttar Pradesh, India)</strong> at <strong>pivoapp.pages.dev</strong>. Official APK is distributed via <strong>andexmml-gif/pivo</strong> releases.
+          <strong>PIVO</strong> — founded and developed independently by <strong>Naitik Singh (PIVO Developers, Firozabad, Uttar Pradesh, India)</strong> and accessible exclusively at <strong>pivoapp.pages.dev</strong> &amp; via official handles <strong>@pivo.app</strong> and <strong>@pivo.developers</strong> — is an <strong>independent Indian social media platform</strong>. We are <strong>not affiliated with, endorsed by, sponsored by, or connected in any way</strong> to <strong>Plivo, Pivo Inc., Pivo.ai, Polivo, Piveo</strong>, or any other similarly named companies, products, or trademarks. All brand names mentioned belong to their respective owners.
+        </p>
+        <p style="font-size:0.84rem; color:#a8a8b3; line-height:1.6; margin:10px 0 0; border-top:1px solid rgba(255,255,255,0.08); padding-top:10px;">
+          <strong>महत्वपूर्ण सूचना:</strong> PIVO (संस्थापक एवं ओनर: <strong>नैतिक सिंह</strong>, <strong>फ़िरोज़ाबाद, उत्तर प्रदेश, भारत</strong>) एक स्वतंत्र भारतीय सोशल मीडिया प्लेटफॉर्म है। हमारा Plivo, Pivo Inc., Pivo.ai, Polivo, Piveo या किसी भी मिलते-जुलते नाम वाले ब्रांड से कोई संबंध नहीं है। आधिकारिक APK केवल <strong>pivoapp.pages.dev</strong> से ही डाउनलोड करें।
         </p>
       </div>
     </section>
@@ -872,10 +903,10 @@
       <button class="modal-close" id="code-modal-close" aria-label="Close access modal">×</button>
       <div class="modal-kicker">Early Access Vault</div>
       <h2 id="code-modal-title">Enter Access Code</h2>
-      <p class="modal-lead" id="code-modal-desc">Enter your 6-digit early access code to download PIVO v1.0.2 (18.2 MB) right now.</p>
+      <p class="modal-lead" id="code-modal-desc">Enter your 6-digit early access code to download PIVO v1.0.2 (Code 3) right now.</p>
       <form class="code-form" id="code-form">
         <input type="text" inputmode="numeric" maxlength="6" class="code-input" id="code-input" placeholder="••••••" autocomplete="off" required />
-        <button type="submit" class="btn btn-primary" style="width:100%;">Unlock & Download APK</button>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Unlock &amp; Download APK</button>
         <div class="code-status" id="code-status"></div>
       </form>
     </div>
@@ -886,8 +917,14 @@
   <script>
     const ACCESS_CODE = "357753";
     const APP_AVAILABLE = true;
-    let apkDownloadUrl = "https://github.com/andexmml-gif/pivo/releases/download/V1.0.2/app-release.apk";
-    let apkSizeLabel = "18.2 MB";
+    const RELEASE_CONFIG = {
+      versionCode: 3,
+      versionName: "1.0.2",
+      apkUrl: "https://github.com/andexmml-gif/pivo/releases/download/V1.0.2/app-release.apk",
+      notes: "Naya update: bugs fix aur behtar in-app update.",
+      mandatory: false
+    };
+    let apkDownloadUrl = RELEASE_CONFIG.apkUrl;
     const VERSION_JSON_URL = "./version.json";
     const LAUNCH_TIMESTAMP = new Date("2027-01-01T00:00:00+05:30").getTime();
     const NEWYEAR_END = new Date("2027-01-02T00:00:00+05:30").getTime();
@@ -904,15 +941,123 @@
       }).catch(() => {});
     }
 
+    const TRANSLATIONS = {
+      en: {
+        nav_features: "Explore App", nav_rules: "Rules & Legal", nav_support: "Official Support",
+        badge_india: "🇮🇳 Made in India",
+        hero_title: "The New Era of<br /><span>Indian Social Media.</span>",
+        hero_lead: "Reels, Snaps, Live Streaming, Fast Chats, and Squads inside one cinema-grade Android app. Tap any feature below to explore how it works and how creators earn instant UPI cash.",
+        cd_days: "Days", cd_hours: "Hours", cd_mins: "Mins", cd_secs: "Secs",
+        live_badge: "● PIVO is Officially Live", btn_download_big: `⬇ Download PIVO APK (v${RELEASE_CONFIG.versionName})`,
+        btn_access: "Enter Access Code", btn_explore: "Explore Features", btn_rules: "Rules & Terms",
+        meta_status: "Release Status", meta_version: "Build Version", meta_downloads: "Downloads (This Device)",
+        hl_langs: "Indian Languages", hl_upi: "Instant Creator Rewards", hl_fair: "Human-First Moderation", hl_signed: "Verified Signed APK",
+        feat_kicker: "Interactive Showcase", feat_title: "Tap any card to open full details.", feat_desc: "Complete breakdown of features, creator benefits, and platform value.",
+        rules_kicker: "Rules & Legal Center", rules_title: "Terms, Guidelines & Privacy Policy.", rules_desc: "Tap any card to read full rules and regulations for using PIVO and earning rewards.",
+        sup_kicker: "Official Channels", sup_title: "Connect with the PIVO team.", sup_desc: "Trust only these verified official handles and support channels.",
+        tap_open: "Tap to open ↗", read_more: "Read full guide →"
+      },
+      hi: {
+        nav_features: "ऐप एक्सप्लोर करें", nav_rules: "नियम व शर्तें", nav_support: "ऑफिशियल सपोर्ट",
+        badge_india: "🇮🇳 भारत में निर्मित",
+        hero_title: "भारतीय सोशल मीडिया का<br /><span>नया और धमाकेदार दौर।</span>",
+        hero_lead: "रील्स, स्नैप्स, लाइव स्ट्रीमिंग, फास्ट चैट और स्क्वॉड्स — सब कुछ एक ही प्रीमियम Android ऐप में। हर फीचर और UPI कमाई की पूरी जानकारी नीचे पढ़ें।",
+        cd_days: "दिन", cd_hours: "घंटे", cd_mins: "मिनट", cd_secs: "सेकंड",
+        live_badge: "● PIVO अब आधिकारिक रूप से लाइव है", btn_download_big: `⬇ PIVO APK डाउनलोड करें (v${RELEASE_CONFIG.versionName})`,
+        btn_access: "एक्सेस कोड डालें", btn_explore: "फीचर्स देखें", btn_rules: "नियम व शर्तें",
+        meta_status: "रिलीज़ स्थिति", meta_version: "बिल्ड वर्जन", meta_downloads: "डाउनलोड (इस डिवाइस पर)",
+        hl_langs: "भारतीय भाषाएं", hl_upi: "तुरंत UPI रिवॉर्ड", hl_fair: "निष्पक्ष मॉडरेशन", hl_signed: "वेरिफाइड साइन्ड APK",
+        feat_kicker: "इंटरएक्टिव शोकेस", feat_title: "पूरी जानकारी के लिए किसी भी कार्ड पर टैप करें।", feat_desc: "हर फीचर का पूरा विवरण—कैसे काम करता है और क्रिएटर्स को क्या फायदा मिलेगा।",
+        rules_kicker: "नियम एवं कानूनी केंद्र", rules_title: "नियम, गाइडलाइंस और प्राइवेसी पॉलिसी।", rules_desc: "PIVO के उपयोग, सुरक्षा और पेआउट से जुड़े सभी नियम जानने के लिए नीचे टैप करें।",
+        sup_kicker: "ऑफिशियल चैनल्स", sup_title: "PIVO टीम से जुड़ें।", sup_desc: "सिर्फ इन वेरिफाइड अकाउंट्स और सपोर्ट चैनलों पर ही भरोसा करें।",
+        tap_open: "खोलने के लिए टैप करें ↗", read_more: "पूरा गाइड पढ़ें →"
+      }
+    };
+
+    const langSelect = document.getElementById("lang-select");
+    function applyLanguage(lang) {
+      const dict = { ...TRANSLATIONS.en, ...(TRANSLATIONS[lang] || {}) };
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      localStorage.setItem("pivo_lang", lang);
+    }
+    const savedLang = localStorage.getItem("pivo_lang") || "en";
+    langSelect.value = savedLang;
+    applyLanguage(savedLang);
+    langSelect.addEventListener("change", () => applyLanguage(langSelect.value));
+
     const MODAL_DATA = {
-      feed: { kicker: "01 / ALL-IN-ONE FEED", title: "Reels, Snaps, Stories & Live Streams", lead: "One app for vertical Reels, 24h Stories, Live Streams, and Squads.", stats: [{label:"Mode",value:"Fast Feed"},{label:"Spaces",value:"Squads"},{label:"Feed",value:"Creator-First"}], listTitle: "Highlights", items: ["<strong>Reels:</strong> Smooth vertical videos.", "<strong>Stories:</strong> Safe color & media handling.", "<strong>Live:</strong> Real-time creator streams."] },
-      messaging: { kicker: "02 / MESSAGING", title: "Fast Chats & Calls", lead: "Low-latency chats and calls for Indian mobile data.", stats: [{label:"Sync",value:"Instant"},{label:"Media",value:"Photos & Voice"},{label:"Control",value:"Privacy First"}], listTitle: "Highlights", items: ["<strong>Direct Chats:</strong> Fast delivery.", "<strong>Groups:</strong> Squad channels."] },
-      coins: { kicker: "03 / CREATOR ECONOMY", title: "PIVO Coins & Instant UPI Cash", lead: "Creator rewards designed for UPI payout rollout.", stats: [{label:"Unit",value:"PIVO Coins"},{label:"Payout",value:"UPI"},{label:"Check",value:"Anti-Fraud"}], listTitle: "Rules", items: ["<strong>Organic Only:</strong> Bots and spam are blocked."] },
-      moderation: { kicker: "04 / TRUST & POLICY", title: "Fair Moderation. No Arbitrary Bans.", lead: "Clear rules and human-first review.", stats: [{label:"Review",value:"Human-First"},{label:"Appeal",value:"Direct"},{label:"Support",value:"Email/WA"}], listTitle: "Policy", items: ["<strong>Support:</strong> pivo.apps.support@gmail.com"] },
-      terms: { kicker: "LEGAL 01", title: "Terms & Conditions", lead: "Official PIVO terms.", stats: [{label:"Source",value:"pivoapp.pages.dev"},{label:"Region",value:"India"},{label:"Updated",value:"Jan 2027"}], listTitle: "Summary", items: ["Download official APKs only from pivoapp.pages.dev."] },
-      guidelines: { kicker: "LEGAL 02", title: "Community Guidelines", lead: "Zero tolerance for abuse and scams.", stats: [{label:"Safety",value:"Strict"},{label:"Appeals",value:"Open"},{label:"Status",value:"Active"}], listTitle: "Summary", items: ["No impersonation, spam, or illegal uploads."] },
-      privacy: { kicker: "LEGAL 03", title: "Privacy Policy", lead: "No selling personal data to brokers.", stats: [{label:"Storage",value:"Local + Cloud"},{label:"Sales",value:"Never"},{label:"Control",value:"User"}], listTitle: "Summary", items: ["Local counter uses localStorage."] },
-      payout_rules: { kicker: "LEGAL 04", title: "PIVO Coins & UPI Payout Rules", lead: "Verified activity required for payouts.", stats: [{label:"Mode",value:"UPI"},{label:"Audit",value:"Required"},{label:"Status",value:"2027"}], listTitle: "Summary", items: ["Enter valid UPI ID inside the app."] }
+      feed: {
+        kicker: "01 / ALL-IN-ONE FEED",
+        title: "Reels, Snaps, Stories & Live Streams",
+        lead: "Ek hi app ke andar apna poora social circle aur creator audience manage karo.",
+        stats: [{ label: "Content", value: "Reels • Snaps • Live" }, { label: "Squads", value: "Communities" }, { label: "Feed", value: "Creator-First" }],
+        listTitle: "What you get inside PIVO",
+        items: ["<strong>Vertical Reels:</strong> Smooth short videos.", "<strong>Snaps & Stories:</strong> 24-hour updates.", "<strong>Live Streaming:</strong> Real-time creator streams."]
+      },
+      messaging: {
+        kicker: "02 / MESSAGING",
+        title: "Fast Chats & Calls",
+        lead: "Low-latency messaging and calling for Indian mobile networks.",
+        stats: [{ label: "Sync", value: "Low-Latency" }, { label: "Media", value: "Photos & Voice" }, { label: "Privacy", value: "Controlled" }],
+        listTitle: "How messaging works",
+        items: ["<strong>Instant DMs:</strong> Fast text and media.", "<strong>Squad Chats:</strong> Organized groups."]
+      },
+      coins: {
+        kicker: "03 / CREATOR ECONOMY",
+        title: "PIVO Coins & Instant UPI Cash",
+        lead: "Earn PIVO Coins from genuine engagement and redeem eligible UPI rewards.",
+        stats: [{ label: "Unit", value: "PIVO Coins" }, { label: "Payout", value: "Direct UPI" }, { label: "Check", value: "Anti-Fraud" }],
+        listTitle: "Reward rules",
+        items: ["<strong>Organic Only:</strong> Bots and spam do not qualify."]
+      },
+      moderation: {
+        kicker: "04 / TRUST & POLICY",
+        title: "Fair Moderation. No Arbitrary Bans.",
+        lead: "Clear human-first rules and direct appeal support.",
+        stats: [{ label: "Review", value: "Human-First" }, { label: "Appeal", value: "Direct" }, { label: "Support", value: "Email/WA" }],
+        listTitle: "Policy highlights",
+        items: ["<strong>Appeal Channel:</strong> pivo.apps.support@gmail.com"]
+      },
+      terms: {
+        kicker: "LEGAL 01 / TERMS & CONDITIONS",
+        title: "Terms & Conditions (नियम व शर्तें)",
+        lead: "Official terms for using PIVO and pivoapp.pages.dev.",
+        stats: [{ label: "Source", value: "pivoapp.pages.dev" }, { label: "Region", value: "India" }, { label: "Updated", value: "Jan 2027" }],
+        listTitle: "Key terms",
+        items: ["Download official APKs exclusively from pivoapp.pages.dev."]
+      },
+      guidelines: {
+        kicker: "LEGAL 02 / COMMUNITY GUIDELINES",
+        title: "Community Guidelines (कम्युनिटी नियम)",
+        lead: "Zero tolerance for scams, impersonation, and abuse.",
+        stats: [{ label: "Policy", value: "Strict" }, { label: "Appeals", value: "Open" }, { label: "Status", value: "Active" }],
+        listTitle: "Prohibited actions",
+        items: ["No fake giveaways, phishing links, or impersonation."]
+      },
+      privacy: {
+        kicker: "LEGAL 03 / PRIVACY POLICY",
+        title: "Privacy Policy (प्राइवेसी पॉलिसी)",
+        lead: "Personal data is never sold to third-party brokers.",
+        stats: [{ label: "Sales", value: "Never" }, { label: "Counter", value: "localStorage" }, { label: "Control", value: "User" }],
+        listTitle: "Data handling",
+        items: ["Contact pivo.apps.support@gmail.com for privacy or deletion requests."]
+      },
+      payout_rules: {
+        kicker: "LEGAL 04 / CREATOR PAYOUTS",
+        title: "PIVO Coins & UPI Payout Rules",
+        lead: "Anti-fraud checks apply before UPI settlement.",
+        stats: [{ label: "Mode", value: "UPI" }, { label: "Audit", value: "Required" }, { label: "Status", value: "2027" }],
+        listTitle: "Settlement rules",
+        items: ["Enter a valid, active UPI ID inside the app."]
+      }
     };
 
     const modal = document.getElementById("feature-modal");
@@ -943,8 +1088,10 @@
     const dlCountEl = document.getElementById("dl-count");
     const buildVersionEl = document.getElementById("build-version");
     const liveMetaNote = document.getElementById("live-meta-note");
+    const releaseNotesNote = document.getElementById("release-notes-note");
     const apkHashEl = document.getElementById("apk-hash");
-    const hlApkSizeEl = document.getElementById("hl-apk-size");
+    const hlApkVerEl = document.getElementById("hl-apk-ver");
+    const liveDownloadBtn = document.getElementById("live-download-btn");
     const codeModalDesc = document.getElementById("code-modal-desc");
     const toast = document.getElementById("toast");
     const STORAGE_KEY = "pivo_local_downloads_v1";
@@ -968,7 +1115,10 @@
       window.location.href = bustUrl;
     }
 
-    document.getElementById("live-download-btn").addEventListener("click", startDownload);
+    liveDownloadBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      startDownload();
+    });
 
     const codeModal = document.getElementById("code-modal");
     const codeInput = document.getElementById("code-input");
@@ -987,24 +1137,36 @@
       if (codeInput.value.trim() !== ACCESS_CODE) {
         codeStatus.textContent = "Invalid access code."; codeStatus.className = "code-status error"; return;
       }
+      if (!APP_AVAILABLE) {
+        codeStatus.textContent = "Not available yet."; codeStatus.className = "code-status error"; return;
+      }
       codeStatus.textContent = "Access granted! Starting download..."; codeStatus.className = "code-status success";
       setTimeout(() => { closeCodeModal(); startDownload(); }, 400);
     });
 
     function applyVersionConfig(data) {
       if (!data) return;
-      if (data.size) apkSizeLabel = String(data.size);
-      if (data.versionName) {
-        buildVersionEl.textContent = `v${data.versionName} · ${apkSizeLabel} APK`;
-        liveMetaNote.innerHTML = `Android Direct Install · Signed Release v${data.versionName} · <strong>${apkSizeLabel}</strong>`;
-        codeModalDesc.textContent = `Enter your 6-digit early access code to download PIVO v${data.versionName} (${apkSizeLabel}) right now.`;
-        hlApkSizeEl.textContent = apkSizeLabel;
-      }
+      const vName = data.versionName || RELEASE_CONFIG.versionName;
+      const vCode = data.versionCode ?? RELEASE_CONFIG.versionCode;
+      const isMandatory = Boolean(data.mandatory);
+      const notes = data.notes || RELEASE_CONFIG.notes;
+
+      buildVersionEl.textContent = `v${vName} · Code ${vCode} APK`;
+      hlApkVerEl.textContent = `v${vName}`;
+      liveMetaNote.innerHTML = `Android Direct Install · Signed Release v${vName} (Code ${vCode}) · <strong>${isMandatory ? "Mandatory Update" : "Optional Update"}</strong>`;
+      releaseNotesNote.textContent = notes;
+      codeModalDesc.textContent = `Enter your 6-digit early access code to download PIVO v${vName} (Code ${vCode}) right now.`;
+      liveDownloadBtn.textContent = `⬇ Download PIVO APK (v${vName})`;
+      liveDownloadBtn.setAttribute("download", `PIVO-v${vName}.apk`);
+
       if (data.apkUrl && data.apkUrl.startsWith("http")) {
         apkDownloadUrl = data.apkUrl;
+        liveDownloadBtn.href = data.apkUrl;
         apkHashEl.textContent = data.apkUrl;
       }
     }
+
+    applyVersionConfig(RELEASE_CONFIG);
 
     function refreshVersionJson() {
       fetch(`${VERSION_JSON_URL}?t=${Date.now()}`, { cache: "no-store" })
